@@ -1,0 +1,25 @@
+metric,method,value,ci_low,ci_high,units,unit,count
+"detection recall, moving objects",ca,0.963,0.922,0.987,5,sequences,3709
+"detection recall, still objects",ca,0.97,0.933,0.993,5,sequences,12703
+"detection recall, moving objects",os,0.989,0.976,0.998,5,sequences,3709
+"detection recall, still objects",os,0.985,0.964,0.998,5,sequences,12703
+"tracking MOTA, all objects",Kalman with speed,0.168,-0.013,0.322,5,sequences,14333
+"tracking IDF1, all objects",Kalman with speed,0.279,0.142,0.395,5,sequences,14333
+"tracking MOTA, moving objects",Kalman with speed,0.044,-0.454,0.324,5,sequences,3681
+"tracking IDF1, moving objects",Kalman with speed,0.394,0.313,0.478,5,sequences,3681
+"tracking MOTA, all objects","Kalman, position only",0.164,-0.023,0.316,5,sequences,14333
+"tracking IDF1, all objects","Kalman, position only",0.278,0.125,0.403,5,sequences,14333
+"tracking MOTA, moving objects","Kalman, position only",0.029,-0.489,0.312,5,sequences,3681
+"tracking IDF1, moving objects","Kalman, position only",0.388,0.3,0.472,5,sequences,3681
+"tracking MOTA, all objects",nearest neighbour,0.015,-0.422,0.236,5,sequences,14333
+"tracking IDF1, all objects",nearest neighbour,0.232,0.122,0.329,5,sequences,14333
+"tracking MOTA, moving objects",nearest neighbour,-0.56,-1.717,0.123,5,sequences,3681
+"tracking IDF1, moving objects",nearest neighbour,0.279,0.2,0.376,5,sequences,3681
+"classification macro-F1, tracks","random forest, window features",0.559,0.322,0.734,30,tracks,pedestrian 9; cyclist 15; car 6
+"classification recall, pedestrian tracks","random forest, window features",0.889,,,9,tracks,9
+"classification recall, cyclist tracks","random forest, window features",0.333,,,15,tracks,15
+"classification recall, car tracks","random forest, window features",0.5,,,6,tracks,6
+"classification macro-F1, tracks","speed only, depth-2 tree",0.324,0.144,0.512,30,tracks,pedestrian 9; cyclist 15; car 6
+"classification recall, pedestrian tracks","speed only, depth-2 tree",0.889,,,9,tracks,9
+"classification recall, cyclist tracks","speed only, depth-2 tree",0.133,,,15,tracks,15
+"classification recall, car tracks","speed only, depth-2 tree",0.167,,,6,tracks,6
