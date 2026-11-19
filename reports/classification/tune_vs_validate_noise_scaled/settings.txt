@@ -1,0 +1,3 @@
+patch_scale: noise
+epochs: 30
+early_stopping: False

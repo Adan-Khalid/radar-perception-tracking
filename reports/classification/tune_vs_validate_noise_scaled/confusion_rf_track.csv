@@ -1,0 +1,4 @@
+labelled,pedestrian,cyclist,car
+pedestrian,8,1,0
+cyclist,10,5,0
+car,3,0,3

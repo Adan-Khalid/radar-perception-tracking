@@ -1,0 +1,7 @@
+split,class,windows,tracks
+train,pedestrian,958,30
+train,cyclist,409,25
+train,car,109,23
+validate,pedestrian,121,4
+validate,cyclist,141,11
+validate,car,18,4

@@ -1,0 +1,3 @@
+patch_scale: peak
+epochs: 1
+early_stopping: True

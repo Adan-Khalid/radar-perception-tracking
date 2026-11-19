@@ -1,0 +1,12 @@
+feature,importance
+extent_mean,0.2448
+ground_speed_mean,0.243
+extent_max,0.2028
+radial_speed_abs_mean,0.1278
+power_r4_mean,0.0607
+points_mean,0.0417
+bandwidth_20db_mean,0.0197
+ground_speed_std,0.0159
+bandwidth_10db_mean,0.0156
+speed_spread_mean,0.0155
+speed_spread_max,0.0126

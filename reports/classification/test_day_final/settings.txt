@@ -1,0 +1,6 @@
+patch_scale: peak
+epochs: 30
+early_stopping: False
+cnn: False
+train days: ['2019_04_09', '2019_04_30', '2019_05_09']
+scored days: ['2019_05_29']

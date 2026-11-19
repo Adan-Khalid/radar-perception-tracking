@@ -1,0 +1,61 @@
+model,sequence,track_id,label,predicted
+"random forest, window features",2019_05_09_bm1s007,1,cyclist,pedestrian
+"random forest, window features",2019_05_09_bm1s007,12,cyclist,cyclist
+"random forest, window features",2019_05_09_bm1s007,62,cyclist,pedestrian
+"random forest, window features",2019_05_09_bm1s007,80,cyclist,cyclist
+"random forest, window features",2019_05_09_bm1s007,108,cyclist,pedestrian
+"random forest, window features",2019_05_09_bm1s007,116,cyclist,pedestrian
+"random forest, window features",2019_05_09_bm1s007,150,cyclist,pedestrian
+"random forest, window features",2019_05_09_cm1s003,1,car,car
+"random forest, window features",2019_05_09_mlms003,1,pedestrian,pedestrian
+"random forest, window features",2019_05_09_mlms003,2,pedestrian,pedestrian
+"random forest, window features",2019_05_09_mlms003,9,cyclist,pedestrian
+"random forest, window features",2019_05_09_mlms003,16,cyclist,cyclist
+"random forest, window features",2019_05_09_mlms003,34,pedestrian,pedestrian
+"random forest, window features",2019_05_09_mlms003,38,car,pedestrian
+"random forest, window features",2019_05_09_mlms003,43,cyclist,pedestrian
+"random forest, window features",2019_05_09_mlms003,58,car,pedestrian
+"random forest, window features",2019_05_09_mlms003,71,pedestrian,cyclist
+"random forest, window features",2019_05_09_mlms003,81,pedestrian,pedestrian
+"random forest, window features",2019_05_09_mlms003,93,cyclist,pedestrian
+"random forest, window features",2019_05_09_pbms004,1,cyclist,cyclist
+"random forest, window features",2019_05_09_pbms004,2,pedestrian,pedestrian
+"random forest, window features",2019_05_09_pbms004,40,cyclist,cyclist
+"random forest, window features",2019_05_09_pbms004,219,cyclist,pedestrian
+"random forest, window features",2019_05_09_pbms004,267,cyclist,pedestrian
+"random forest, window features",2019_05_09_pcms002,4,car,car
+"random forest, window features",2019_05_09_pcms002,16,pedestrian,pedestrian
+"random forest, window features",2019_05_09_pcms002,119,car,pedestrian
+"random forest, window features",2019_05_09_pcms002,263,pedestrian,pedestrian
+"random forest, window features",2019_05_09_pcms002,493,pedestrian,pedestrian
+"random forest, window features",2019_05_09_pcms002,498,car,car
+"CNN, micro-Doppler patch",2019_05_09_bm1s007,1,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_bm1s007,12,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_bm1s007,62,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_bm1s007,80,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_bm1s007,108,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_bm1s007,116,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_bm1s007,150,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_cm1s003,1,car,cyclist
+"CNN, micro-Doppler patch",2019_05_09_mlms003,1,pedestrian,cyclist
+"CNN, micro-Doppler patch",2019_05_09_mlms003,2,pedestrian,cyclist
+"CNN, micro-Doppler patch",2019_05_09_mlms003,9,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_mlms003,16,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_mlms003,34,pedestrian,pedestrian
+"CNN, micro-Doppler patch",2019_05_09_mlms003,38,car,cyclist
+"CNN, micro-Doppler patch",2019_05_09_mlms003,43,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_mlms003,58,car,cyclist
+"CNN, micro-Doppler patch",2019_05_09_mlms003,71,pedestrian,cyclist
+"CNN, micro-Doppler patch",2019_05_09_mlms003,81,pedestrian,pedestrian
+"CNN, micro-Doppler patch",2019_05_09_mlms003,93,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_pbms004,1,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_pbms004,2,pedestrian,cyclist
+"CNN, micro-Doppler patch",2019_05_09_pbms004,40,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_pbms004,219,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_pbms004,267,cyclist,cyclist
+"CNN, micro-Doppler patch",2019_05_09_pcms002,4,car,cyclist
+"CNN, micro-Doppler patch",2019_05_09_pcms002,16,pedestrian,pedestrian
+"CNN, micro-Doppler patch",2019_05_09_pcms002,119,car,cyclist
+"CNN, micro-Doppler patch",2019_05_09_pcms002,263,pedestrian,cyclist
+"CNN, micro-Doppler patch",2019_05_09_pcms002,493,pedestrian,pedestrian
+"CNN, micro-Doppler patch",2019_05_09_pcms002,498,car,cyclist
