@@ -1,0 +1,7 @@
+method,class,objects,with_detection_within_3m_in_angle,median_signed_offset_m,median_abs_offset_m,share_within_0p5_m
+ca,pedestrian,3634,3551,0.005,0.106,0.881
+ca,cyclist,4145,4120,0.044,0.101,0.979
+ca,car,8633,8520,-0.057,0.183,0.917
+os,pedestrian,3634,3607,0.017,0.089,0.918
+os,cyclist,4145,4141,0.044,0.09,0.986
+os,car,8633,8583,-0.057,0.16,0.935

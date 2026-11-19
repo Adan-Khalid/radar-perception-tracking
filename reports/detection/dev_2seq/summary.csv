@@ -1,0 +1,3 @@
+method,frames,points_per_frame,moving_points_per_frame,unexplained_moving_per_frame,recall_moving,objects_moving,recall_still,objects_still,median_fft_ms,median_detect_ms
+ca,1796,37.0,13.3,6.21,0.995,2065,0.994,820,22.9,27.6
+os,1796,45.7,19.2,7.78,1.0,2065,1.0,820,22.9,204.5
