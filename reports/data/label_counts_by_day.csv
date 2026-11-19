@@ -1,0 +1,5 @@
+day,sequences,label_files,pedestrian_boxes,pedestrian_tracks,car_boxes,car_tracks,motorbike_boxes,motorbike_tracks,bus_boxes,bus_tracks,truck_boxes,truck_tracks,cyclist_boxes,cyclist_tracks
+2019_04_09,6,5372,4697,32,1790,2,0,0,0,0,0,0,894,1
+2019_04_30,6,5381,4924,21,1427,28,0,0,0,0,0,0,3164,18
+2019_05_09,5,4484,3634,50,8633,94,0,0,0,0,0,0,4145,50
+2019_05_29,5,4485,1594,14,519,8,194,3,0,0,454,4,2050,26

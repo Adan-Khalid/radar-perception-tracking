@@ -1,0 +1,177 @@
+sequence,check,value
+2019_04_09_bms1000,uid keeps one class,True
+2019_04_09_bms1000,uid appears at most once per frame,True
+2019_04_09_bms1000,tracks,1
+2019_04_09_bms1000,shortest track (frames),894
+2019_04_09_bms1000,longest track (frames),894
+2019_04_09_bms1000,frames missing inside tracks,0
+2019_04_09_bms1000,missing label files,1;2
+2019_04_09_bms1000,box sizes per class (width x length m),"cyclist: 0.6x1.7, 1.7x0.6"
+2019_04_09_cms1000,uid keeps one class,True
+2019_04_09_cms1000,uid appears at most once per frame,True
+2019_04_09_cms1000,tracks,1
+2019_04_09_cms1000,shortest track (frames),897
+2019_04_09_cms1000,longest track (frames),897
+2019_04_09_cms1000,frames missing inside tracks,1
+2019_04_09_cms1000,missing label files,
+2019_04_09_cms1000,box sizes per class (width x length m),car: 4.5x1.8
+2019_04_09_css1000,uid keeps one class,True
+2019_04_09_css1000,uid appears at most once per frame,True
+2019_04_09_css1000,tracks,1
+2019_04_09_css1000,shortest track (frames),894
+2019_04_09_css1000,longest track (frames),894
+2019_04_09_css1000,frames missing inside tracks,0
+2019_04_09_css1000,missing label files,
+2019_04_09_css1000,box sizes per class (width x length m),car: 4.5x1.8
+2019_04_09_pms1000,uid keeps one class,True
+2019_04_09_pms1000,uid appears at most once per frame,True
+2019_04_09_pms1000,tracks,3
+2019_04_09_pms1000,shortest track (frames),54
+2019_04_09_pms1000,longest track (frames),496
+2019_04_09_pms1000,frames missing inside tracks,2
+2019_04_09_pms1000,missing label files,
+2019_04_09_pms1000,box sizes per class (width x length m),pedestrian: 0.7x0.7
+2019_04_09_pms2000,uid keeps one class,True
+2019_04_09_pms2000,uid appears at most once per frame,True
+2019_04_09_pms2000,tracks,9
+2019_04_09_pms2000,shortest track (frames),1
+2019_04_09_pms2000,longest track (frames),895
+2019_04_09_pms2000,frames missing inside tracks,9
+2019_04_09_pms2000,missing label files,
+2019_04_09_pms2000,box sizes per class (width x length m),pedestrian: 0.7x0.7
+2019_04_09_pms3000,uid keeps one class,True
+2019_04_09_pms3000,uid appears at most once per frame,True
+2019_04_09_pms3000,tracks,20
+2019_04_09_pms3000,shortest track (frames),9
+2019_04_09_pms3000,longest track (frames),361
+2019_04_09_pms3000,frames missing inside tracks,17
+2019_04_09_pms3000,missing label files,
+2019_04_09_pms3000,box sizes per class (width x length m),pedestrian: 0.7x0.7
+2019_04_30_cm1s000,uid keeps one class,True
+2019_04_30_cm1s000,uid appears at most once per frame,True
+2019_04_30_cm1s000,tracks,1
+2019_04_30_cm1s000,shortest track (frames),89
+2019_04_30_cm1s000,longest track (frames),89
+2019_04_30_cm1s000,frames missing inside tracks,1
+2019_04_30_cm1s000,missing label files,
+2019_04_30_cm1s000,box sizes per class (width x length m),"car: 1.8x4.5, 4.5x1.8"
+2019_04_30_mlms000,uid keeps one class,True
+2019_04_30_mlms000,uid appears at most once per frame,False
+2019_04_30_mlms000,tracks,16
+2019_04_30_mlms000,shortest track (frames),1
+2019_04_30_mlms000,longest track (frames),811
+2019_04_30_mlms000,frames missing inside tracks,19
+2019_04_30_mlms000,missing label files,
+2019_04_30_mlms000,box sizes per class (width x length m),"car: 1.8x4.5, 4.5x1.8; cyclist: 0.6x1.7, 1.7x0.6; pedestrian: 0.7x0.7"
+2019_04_30_mlms001,uid keeps one class,True
+2019_04_30_mlms001,uid appears at most once per frame,False
+2019_04_30_mlms001,tracks,22
+2019_04_30_mlms001,shortest track (frames),1
+2019_04_30_mlms001,longest track (frames),654
+2019_04_30_mlms001,frames missing inside tracks,91
+2019_04_30_mlms001,missing label files,
+2019_04_30_mlms001,box sizes per class (width x length m),"car: 1.8x4.5, 4.5x1.8; cyclist: 0.6x1.7, 1.7x0.6; pedestrian: 0.7x0.7"
+2019_04_30_pbms002,uid keeps one class,True
+2019_04_30_pbms002,uid appears at most once per frame,True
+2019_04_30_pbms002,tracks,13
+2019_04_30_pbms002,shortest track (frames),1
+2019_04_30_pbms002,longest track (frames),449
+2019_04_30_pbms002,frames missing inside tracks,4
+2019_04_30_pbms002,missing label files,
+2019_04_30_pbms002,box sizes per class (width x length m),"cyclist: 0.6x1.7, 1.7x0.6; pedestrian: 0.7x0.7"
+2019_04_30_pbss000,uid keeps one class,True
+2019_04_30_pbss000,uid appears at most once per frame,True
+2019_04_30_pbss000,tracks,2
+2019_04_30_pbss000,shortest track (frames),897
+2019_04_30_pbss000,longest track (frames),897
+2019_04_30_pbss000,frames missing inside tracks,0
+2019_04_30_pbss000,missing label files,
+2019_04_30_pbss000,box sizes per class (width x length m),cyclist: 0.6x1.7; pedestrian: 0.7x0.7
+2019_04_30_pcms001,uid keeps one class,True
+2019_04_30_pcms001,uid appears at most once per frame,True
+2019_04_30_pcms001,tracks,13
+2019_04_30_pcms001,shortest track (frames),1
+2019_04_30_pcms001,longest track (frames),897
+2019_04_30_pcms001,frames missing inside tracks,221
+2019_04_30_pcms001,missing label files,
+2019_04_30_pcms001,box sizes per class (width x length m),"car: 1.8x4.5, 4.5x1.8; pedestrian: 0.7x0.7"
+2019_05_09_bm1s007,uid keeps one class,False
+2019_05_09_bm1s007,uid appears at most once per frame,False
+2019_05_09_bm1s007,tracks,61
+2019_05_09_bm1s007,shortest track (frames),2
+2019_05_09_bm1s007,longest track (frames),537
+2019_05_09_bm1s007,frames missing inside tracks,1002
+2019_05_09_bm1s007,missing label files,
+2019_05_09_bm1s007,box sizes per class (width x length m),"car: 1.8x4.5, 4.5x1.8; class_1: 0.6x1.7; cyclist: 0.6x1.7, 1.7x0.6"
+2019_05_09_cm1s003,uid keeps one class,True
+2019_05_09_cm1s003,uid appears at most once per frame,False
+2019_05_09_cm1s003,tracks,33
+2019_05_09_cm1s003,shortest track (frames),27
+2019_05_09_cm1s003,longest track (frames),897
+2019_05_09_cm1s003,frames missing inside tracks,1
+2019_05_09_cm1s003,missing label files,
+2019_05_09_cm1s003,box sizes per class (width x length m),"car: 1.8x4.5, 4.5x1.8"
+2019_05_09_mlms003,uid keeps one class,False
+2019_05_09_mlms003,uid appears at most once per frame,False
+2019_05_09_mlms003,tracks,84
+2019_05_09_mlms003,shortest track (frames),1
+2019_05_09_mlms003,longest track (frames),720
+2019_05_09_mlms003,frames missing inside tracks,1511
+2019_05_09_mlms003,missing label files,
+2019_05_09_mlms003,box sizes per class (width x length m),"car: 1.8x4.5, 4.5x1.8; class_1: 0.6x1.7; cyclist: 0.6x1.7, 1.7x0.6; pedestrian: 0.7x0.7"
+2019_05_09_pbms004,uid keeps one class,True
+2019_05_09_pbms004,uid appears at most once per frame,True
+2019_05_09_pbms004,tracks,12
+2019_05_09_pbms004,shortest track (frames),9
+2019_05_09_pbms004,longest track (frames),408
+2019_05_09_pbms004,frames missing inside tracks,10
+2019_05_09_pbms004,missing label files,
+2019_05_09_pbms004,box sizes per class (width x length m),"cyclist: 0.6x1.7, 1.7x0.6; pedestrian: 0.7x0.7"
+2019_05_09_pcms002,uid keeps one class,True
+2019_05_09_pcms002,uid appears at most once per frame,True
+2019_05_09_pcms002,tracks,12
+2019_05_09_pcms002,shortest track (frames),9
+2019_05_09_pcms002,longest track (frames),359
+2019_05_09_pcms002,frames missing inside tracks,12
+2019_05_09_pcms002,missing label files,
+2019_05_09_pcms002,box sizes per class (width x length m),"car: 1.8x4.5, 4.5x1.8; pedestrian: 0.7x0.7"
+2019_05_29_bcms000,uid keeps one class,True
+2019_05_29_bcms000,uid appears at most once per frame,True
+2019_05_29_bcms000,tracks,13
+2019_05_29_bcms000,shortest track (frames),1
+2019_05_29_bcms000,longest track (frames),329
+2019_05_29_bcms000,frames missing inside tracks,132
+2019_05_29_bcms000,missing label files,
+2019_05_29_bcms000,box sizes per class (width x length m),"car: 1.8x4.5; cyclist: 0.6x1.7, 1.7x0.6; motorbike: 0.8x2; truck: 2.6x15"
+2019_05_29_cm1s014,uid keeps one class,True
+2019_05_29_cm1s014,uid appears at most once per frame,True
+2019_05_29_cm1s014,tracks,2
+2019_05_29_cm1s014,shortest track (frames),33
+2019_05_29_cm1s014,longest track (frames),106
+2019_05_29_cm1s014,frames missing inside tracks,2
+2019_05_29_cm1s014,missing label files,
+2019_05_29_cm1s014,box sizes per class (width x length m),"car: 1.8x4.5, 4.5x1.8; motorbike: 2x0.8"
+2019_05_29_mlms006,uid keeps one class,True
+2019_05_29_mlms006,uid appears at most once per frame,True
+2019_05_29_mlms006,tracks,28
+2019_05_29_mlms006,shortest track (frames),1
+2019_05_29_mlms006,longest track (frames),283
+2019_05_29_mlms006,frames missing inside tracks,3
+2019_05_29_mlms006,missing label files,
+2019_05_29_mlms006,box sizes per class (width x length m),"car: 1.8x4.5, 4.5x1.8; cyclist: 0.6x1.7, 1.7x0.6; pedestrian: 0.7x0.7"
+2019_05_29_pbms007,uid keeps one class,True
+2019_05_29_pbms007,uid appears at most once per frame,False
+2019_05_29_pbms007,tracks,10
+2019_05_29_pbms007,shortest track (frames),33
+2019_05_29_pbms007,longest track (frames),725
+2019_05_29_pbms007,frames missing inside tracks,25
+2019_05_29_pbms007,missing label files,
+2019_05_29_pbms007,box sizes per class (width x length m),"cyclist: 0.6x1.7, 1.7x0.6; motorbike: 0.8x2; pedestrian: 0.7x0.7"
+2019_05_29_pcms005,uid keeps one class,True
+2019_05_29_pcms005,uid appears at most once per frame,True
+2019_05_29_pcms005,tracks,2
+2019_05_29_pcms005,shortest track (frames),126
+2019_05_29_pcms005,longest track (frames),202
+2019_05_29_pcms005,frames missing inside tracks,1
+2019_05_29_pcms005,missing label files,
+2019_05_29_pcms005,box sizes per class (width x length m),"car: 1.8x4.5; cyclist: 0.6x1.7, 1.7x0.6"

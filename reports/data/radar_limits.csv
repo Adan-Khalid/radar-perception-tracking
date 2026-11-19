@@ -1,0 +1,12 @@
+quantity,value,unit,formula
+Wavelength,3.893,mm,c / f0
+Bandwidth swept while sampling,672.0,MHz,S * N / fs
+Range resolution,0.223,m,c / (2 B)
+Maximum range (complex samples),28.55,m,fs * c / (2 S)
+Time between chirps of one transmitter,120.0,us,n_tx * T_chirp
+Maximum unambiguous speed (+-),8.11,m/s,lambda / (4 Tc)
+Speed resolution,0.0636,m/s,lambda / (2 L Tc)
+Virtual antennas,8,,n_tx * n_rx
+Angle resolution at boresight,14.3,deg,1 / (N_v d)
+Chirping time per frame,30.60,ms,L * Tc
+Frame period,33.33,ms,from config
