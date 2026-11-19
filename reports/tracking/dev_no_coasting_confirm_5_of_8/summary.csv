@@ -1,0 +1,7 @@
+tracker,view,sequence,mota,idf1,num_switches,num_false_positives,num_misses,recall,precision,mostly_tracked,mostly_lost,num_unique_objects,motp
+nearest neighbour,all,OVERALL,0.3293,0.3871,133.0,1499.0,295.0,0.8973,0.6323,17.0,0.0,19.0,0.3895
+nearest neighbour,moving,OVERALL,0.1479,0.374,103.0,1464.0,185.0,0.91,0.561,14.0,0.0,16.0,0.4103
+"Kalman, position only",all,OVERALL,0.5674,0.5784,56.0,798.0,389.0,0.8646,0.7569,16.0,0.0,19.0,0.3953
+"Kalman, position only",moving,OVERALL,0.4679,0.5632,52.0,782.0,260.0,0.8735,0.6967,12.0,0.0,16.0,0.4224
+Kalman with speed,all,OVERALL,0.5802,0.6087,27.0,787.0,392.0,0.8636,0.7592,15.0,0.0,19.0,0.3741
+Kalman with speed,moving,OVERALL,0.4849,0.6001,27.0,773.0,259.0,0.874,0.6992,12.0,0.0,16.0,0.397

@@ -1,0 +1,3 @@
+sequences: ['2019_05_29_bcms000', '2019_05_29_cm1s014', '2019_05_29_mlms006', '2019_05_29_pbms007', '2019_05_29_pcms005']
+clustering: ClusterConfig(eps_m=1.0, speed_weight=0.0, min_samples=2, min_speed_m_per_s=0.3)
+tracker: TrackerConfig(process_noise=2.0, sigma_range_m=0.15, sigma_angle_deg=2.0, sigma_speed_m_per_s=0.3, use_speed=True, gate_probability=0.99, confirm_hits=5, confirm_window=8, max_misses=8, report_coasting_frames=0, init_speed_sigma_m_per_s=4.0, max_speed_m_per_s=8.111267803030303, alias_above_m_per_s=4.0)

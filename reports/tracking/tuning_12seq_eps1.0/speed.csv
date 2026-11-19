@@ -1,0 +1,7 @@
+tracker,labelled_speed,matches,median_abs_speed_error_m_per_s,share_within_1_m_per_s
+nearest neighbour,all,12493,0.59,0.73
+nearest neighbour,beyond +-8.11 m/s,234,5.874,0.115
+"Kalman, position only",all,12116,0.593,0.713
+"Kalman, position only",beyond +-8.11 m/s,212,2.068,0.264
+Kalman with speed,all,12114,0.574,0.744
+Kalman with speed,beyond +-8.11 m/s,218,1.565,0.339
