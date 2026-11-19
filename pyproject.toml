@@ -1,6 +1,6 @@
 [project]
 name = "radar-perception-tracking"
-version = "0.1.0"
+version = "1.0.0"
 description = "Raw 77 GHz radar samples from a TI AWR1843 board turned into tracked, classified pedestrians, cyclists and cars."
 readme = "README.md"
 license = { text = "MIT" }

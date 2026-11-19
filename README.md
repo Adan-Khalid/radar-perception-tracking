@@ -140,6 +140,7 @@ TI AWR1843 board, 2 transmitters taking turns and 4 receivers, 30 frames per sec
 - Ground truth comes from the camera: positions jump in places, labels skip frames, and one test recording is labelled for objects beside the radar.
 - Few tracks for classification (18 on the test day), so the class scores have wide intervals; the micro-Doppler CNN needs more data than this to beat simple features.
 - OS-CFAR and angles take about 0.19 s per frame on a laptop CPU, so the pipeline runs at under 5 frames per second, not the radar's 30.
+- An independent MATLAB version of the first steps ([`crosscheck_frame.m`](matlab/crosscheck_frame.m)) is included but has not been run yet; its comparison will be added to `reports/` when it has.
 - Research and education use only; nothing here is a safety function.
 - **Next:** pre-train the micro-Doppler network on a larger dataset, a faster order-statistic filter, an interacting-multiple-model tracker for cars that turn, and recordings from a moving car.
 
@@ -151,7 +152,6 @@ TI AWR1843 board, 2 transmitters taking turns and 4 receivers, 30 frames per sec
 - Stone Soup: reference Kalman filter my tracker is checked against ([`test_tracker.py`](tests/test_tracker.py))
 - py-motmetrics: MOTA, IDF1 and ID switches against labelled tracks ([`run_tracking.py`](scripts/run_tracking.py))
 - Rerun: synchronised replay of camera, radar view and range-Doppler map ([`make_replay.py`](scripts/make_replay.py))
-- MATLAB: independent version of the FFT chain for one frame, written for a cross-check in MATLAB Online; its result is not in `reports/` yet ([`crosscheck_frame.m`](matlab/crosscheck_frame.m))
 - matplotlib: every figure, one style ([`style.mplstyle`](assets/style.mplstyle))
 - ffmpeg: the demo animation at the top, encoded from rendered frames ([`make_demo.py`](scripts/make_demo.py))
 - uv, ruff, pytest, GitHub Actions: locked environment, lint, 69 tests on synthetic data ([`ci.yml`](.github/workflows/ci.yml))
