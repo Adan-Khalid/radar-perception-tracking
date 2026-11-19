@@ -1,0 +1,25 @@
+correction,speed_bin_low,speed_bin_high,objects,median_error_deg
+no correction,-8.0,-7.0,44,-1.35
+no correction,-7.0,-6.0,112,-0.31
+no correction,-6.0,-5.0,48,0.61
+no correction,-5.0,-4.0,33,0.17
+no correction,-4.0,-3.0,62,-1.29
+no correction,-3.0,-2.0,138,-1.64
+no correction,-2.0,-1.0,248,0.36
+no correction,-1.0,0.0,259,0.86
+no correction,0.0,1.0,495,0.74
+no correction,1.0,2.0,585,-0.05
+no correction,6.0,7.0,16,-12.99
+no correction,7.0,8.0,10,-2.89
+textbook TX2 correction,-8.0,-7.0,44,3.56
+textbook TX2 correction,-7.0,-6.0,112,4.36
+textbook TX2 correction,-6.0,-5.0,48,4.9
+textbook TX2 correction,-5.0,-4.0,33,3.5
+textbook TX2 correction,-4.0,-3.0,62,1.12
+textbook TX2 correction,-3.0,-2.0,138,0.32
+textbook TX2 correction,-2.0,-1.0,248,1.27
+textbook TX2 correction,-1.0,0.0,259,1.31
+textbook TX2 correction,0.0,1.0,495,0.31
+textbook TX2 correction,1.0,2.0,585,-0.94
+textbook TX2 correction,6.0,7.0,16,-17.52
+textbook TX2 correction,7.0,8.0,10,-7.67

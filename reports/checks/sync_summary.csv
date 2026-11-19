@@ -1,0 +1,2 @@
+sequence,direction,label_frame_offset,frames,median_abs_error_m,mean_abs_error_m,median_error_m,share_within_0p5_m,speed_pairs,speed_correlation,speed_sign_agreement
+2019_04_09_pms1000,normal,-3,892,0.211,0.227,-0.18,0.965,706,0.73,0.795
