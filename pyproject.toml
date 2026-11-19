@@ -1,0 +1,52 @@
+[project]
+name = "radar-perception-tracking"
+version = "0.1.0"
+description = "Raw 77 GHz radar samples from a TI AWR1843 board turned into tracked, classified pedestrians, cyclists and cars."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Adan Khalid" }]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.9",
+    "numpy>=2.1",
+    "pyyaml>=6.0",
+    "rerun-sdk>=0.20",
+    "scikit-learn>=1.5",
+    "scipy>=1.14",
+    "torch>=2.4",
+]
+
+[dependency-groups]
+dev = [
+    "motmetrics>=1.4",
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "stonesoup>=1.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/radar_perception"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+# CPU-only PyTorch for the laptop and CI.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

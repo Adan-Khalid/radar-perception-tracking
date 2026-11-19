@@ -1,0 +1,58 @@
+# Processing settings. Sign conventions are set from checks on real data
+# (scripts/check_sync.py) and the reason is logged in docs/DECISIONS.md.
+
+range:
+  window: hann
+  n_fft: 128
+  remove_dc: true          # subtract each chirp's mean before the FFT
+  flip: false              # true if targets appear at mirrored (negative-frequency) bins
+  min_range_m: 1.0         # ignore the antenna leakage region
+
+doppler:
+  window: hann
+  n_fft: 255               # one bin per chirp loop, no zero padding
+  sign: 1                  # +1: positive speed = moving away from the radar
+
+frame_alignment:
+  label_frame_offset: 0    # radar frame k matches label frame k (cars: scripts/check_offset.py, DECISIONS D8)
+
+angle:
+  n_fft: 256
+  virtual_order: tx0_first   # TX1's 4 antennas first, as in the dataset's array diagram; best on data
+  delayed_tx: 1              # TX2 fires one chirp after TX1 (dataset's frame diagram)
+  sign: 1                    # +1: positive angle = positive x of the labels (checked)
+  tdm_correction: false      # this recording behaves as if the TX2 motion phase is already removed (D9)
+  min_speed_m_per_s: 0.3     # Doppler bins slower than this count as still
+
+cfar:
+  method: os                 # os (ordered statistic) or ca (cell averaging, the baseline)
+  guard: [2, 4]              # cells each side of the cell under test: range, Doppler
+  train: [6, 8]              # training cells each side beyond the guard band
+  pfa: 1.0e-5                # design false-alarm probability per cell
+  os_rank_fraction: 0.75     # OS uses the k-th smallest training cell, k = 0.75 N
+  looks: 8                   # antenna channels summed per cell (noise is Gamma(8))
+  peak_grouping: true        # keep only local maxima (3 x 3)
+
+evaluation:
+  range_gate_m: 1.0          # a detection matches a labelled object within this range difference
+  angle_gate_deg: 10.0       # and within this azimuth difference
+  moving_label_rate_m_per_s: 0.5
+
+clustering:
+  eps_m: 1.0                 # best tracking MOTA and IDF1 on the 12 tuning sequences (E11, D16)
+  speed_weight: 0.0          # plain x-y distance; the speed term only ties (E4, E10)
+  min_samples: 2
+  min_speed_m_per_s: 0.3     # only moving points are clustered
+
+tracker:
+  process_noise: 2.0          # white-acceleration spectral density q, (m/s^2)^2 per Hz
+  sigma_range_m: 0.15         # cluster centre errors used in R
+  sigma_angle_deg: 2.0
+  sigma_speed_m_per_s: 0.3
+  gate_probability: 0.99      # chi-square gate on the Mahalanobis distance
+  confirm_hits: 5             # confirmed after 5 hits ...
+  confirm_window: 8           # ... in the first 8 frames (E8)
+  max_misses: 8               # deleted after 8 frames without a cluster (0.27 s)
+  report_coasting_frames: 0   # report a track only in frames it was updated (E7)
+  init_speed_sigma_m_per_s: 4.0
+  alias_above_m_per_s: 4.0    # also start a track at the speed alias above this measured speed

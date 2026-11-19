@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite the radar dataset listed in docs/DATA_CARD.md."
+title: "Pedestrians, cyclists and cars from one radar chip: raw 77 GHz samples to tracked, classified objects"
+type: software
+authors:
+  - family-names: Khalid
+    given-names: Adan
+    affiliation: "NUST College of Electrical and Mechanical Engineering"
+version: 0.1.0
+license: MIT
+keywords:
+  - radar
+  - FMCW
+  - mmWave
+  - MIMO
+  - CFAR
+  - multi-target tracking
+  - signal processing
+references:
+  - type: data
+    title: "Raw ADC Data of 77GHz MMWave radar for Automotive Object Detection"
+    authors:
+      - family-names: Gao
+      - family-names: Luo
+      - family-names: Xing
+      - family-names: Roy
+      - family-names: Liu
+    publisher:
+      name: "IEEE Dataport"
+    doi: 10.21227/xm40-jx59
+    year: 2022
+    license: CC-BY-4.0
+  - type: article
+    title: "RAMP-CNN: A Novel Neural Network for Enhanced Automotive Radar Object Recognition"
+    authors:
+      - family-names: Gao
+        given-names: X.
+      - name: "et al."
+    journal: "IEEE Sensors Journal"
+    volume: 21
+    issue: 4
+    start: 5119
+    end: 5132
+    year: 2021
+    doi: 10.1109/JSEN.2020.3036047

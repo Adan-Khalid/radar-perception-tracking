@@ -1,0 +1,16 @@
+# Where the recordings come from and where they go on disk.
+archive:
+  name: Automotive.zip
+  # Google Drive copy linked from the dataset's GitHub README (no sign-in needed).
+  url: "https://drive.usercontent.google.com/download?id=1OfqXXgoFg6xRYZkRqPJye4cQ29Fomh3l&export=download&confirm=t"
+  expected_size_bytes: 15798165115
+  root_folder: Automotive
+  subfolders:
+    radar: radar_raw_frame
+    labels: text_labels
+    images: images_0
+
+paths:
+  raw: data/raw            # extracted files (ignored by git)
+  cache: data/cache        # archive directory cache and partial downloads (ignored by git)
+  reports: reports/data    # small summaries that are kept in git

@@ -1,0 +1,6 @@
+# Split by recording day, fixed before any tuning. The test day is used once, at the end.
+# If the per-day class counts show a day without pedestrians, cyclists or cars,
+# this file changes before any result is computed, and docs/DECISIONS.md says why.
+tune: ["2019_04_09", "2019_04_30"]
+validate: ["2019_05_09"]
+test: ["2019_05_29"]

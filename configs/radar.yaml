@@ -1,0 +1,26 @@
+# Chirp settings of the recordings, copied from config.py in the dataset's
+# repository (github.com/Xiangyu-Gao/Raw_ADC_radar_dataset_for_automotive_object_detection).
+# Anything not stated there is marked "assumed" and is checked on the data.
+
+carrier:
+  start_frequency_hz: 77.0e9
+  swept_bandwidth_hz: 0.67e9        # bandwidth_GHz in config.py
+  slope_hz_per_s: 21.0e12           # freqSlopeConst_MHz_usec = 21
+
+chirp:
+  duration_s: 60.0e-6               # chirpDuration_usec, one transmitter
+  adc_samples: 128                  # numAdcSamples
+  sample_rate_hz: 4.0e6             # digOutSampleRate = 4000 ksps
+  complex_samples: true             # assumed; the 24 m label range points to complex sampling
+
+frame:
+  loops: 255                        # numLoops: each loop is TX1 then TX2
+  period_s: 0.0333333               # framePeriodicity_msec = 33.33333
+
+antennas:
+  n_tx: 2
+  n_rx: 4
+  element_spacing_wavelengths: 0.5  # assumed (TI AWR1843BOOST layout), checked against label angles
+
+physics:
+  speed_of_light_m_per_s: 2.99792458e8
