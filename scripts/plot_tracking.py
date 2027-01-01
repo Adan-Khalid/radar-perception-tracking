@@ -1,8 +1,8 @@
-"""Tracks against labelled paths for one sequence, baseline next to the Kalman tracker.
+"""Tracks against labelled paths for one sequence, two baselines next to the Kalman tracker.
 
 Each labelled object's path is drawn in its class colour; each reported track is a thin ink line.
 The panel titles count how many track IDs each tracker used: a tracker that keeps identities
-uses about as many IDs as there are labelled objects, one that loses them uses many more.
+uses few. The label IDs are not a target: the labels often give one road user several IDs.
 
 Output: reports/figures/tracks_<sequence>.png
 """
@@ -19,6 +19,7 @@ import numpy as np
 import yaml
 
 from radar_perception.cluster import ClusterConfig, cluster_frame, summarise_clusters
+from radar_perception.controls import ManagedNearestNeighbourTracker
 from radar_perception.labels import MAIN_CLASSES, read_sequence_labels
 from radar_perception.plotting import INK, class_style, use_style
 from radar_perception.radar_config import RadarConfig
@@ -78,11 +79,14 @@ def main(argv=None) -> int:
             label_paths[(o.uid, o.class_name)].append((o.frame, o.x, o.y))
 
     results = {
-        "Nearest neighbour (baseline)": run(args.sequence, NearestNeighbourTracker(1.5), cc, v_max),
+        "Linked frame to frame": run(args.sequence, NearestNeighbourTracker(1.5), cc, v_max),
+        "Same, with track management": run(
+            args.sequence, ManagedNearestNeighbourTracker(tc), cc, v_max
+        ),
         "Kalman tracker with speed": run(args.sequence, Tracker(tc, fps), cc, v_max),
     }
     use_style()
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.8), sharey=True, layout="constrained")
+    fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.4), sharey=True, layout="constrained")
     for ax, (name, paths) in zip(axes, results.items(), strict=True):
         seen = set()
         for (_, cls), path in label_paths.items():
@@ -97,7 +101,7 @@ def main(argv=None) -> int:
             ax.plot(xy[:, 0], xy[:, 1], color=INK, lw=0.8)
         ax.plot([], [], color=INK, lw=0.8, label="reported track")
         ax.set_title(f"{name}: {len(long)} track IDs (5+ frames)\n"
-                     f"for {len(label_paths)} labelled objects")  # fmt: skip
+                     f"{len(label_paths)} label IDs")  # fmt: skip
         ax.set_aspect("equal")
         ax.set_xlim(-14, 14)
         ax.set_ylim(0, 26)

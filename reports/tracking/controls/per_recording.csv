@@ -1,0 +1,177 @@
+sequence,angles,tracker,num_objects,num_misses,num_false_positives,num_switches,idtp,idfp,idfn
+2019_04_09_bms1000,published,nearest neighbour,894,88,175,8,380,601,514
+2019_04_09_bms1000,published,"nearest neighbour, managed",894,93,105,0,801,105,93
+2019_04_09_bms1000,published,"Kalman, position only",894,105,108,1,632,265,262
+2019_04_09_bms1000,published,Kalman with speed,894,90,96,1,638,262,256
+2019_04_09_bms1000,corrected,nearest neighbour,894,87,177,9,373,611,521
+2019_04_09_bms1000,corrected,"nearest neighbour, managed",894,91,103,0,803,103,91
+2019_04_09_bms1000,corrected,"Kalman, position only",894,99,103,1,630,268,264
+2019_04_09_bms1000,corrected,Kalman with speed,894,91,94,9,628,269,266
+2019_04_09_cms1000,published,nearest neighbour,895,883,20,10,3,29,892
+2019_04_09_cms1000,published,"nearest neighbour, managed",895,895,0,0,0,0,895
+2019_04_09_cms1000,published,"Kalman, position only",895,895,0,0,0,0,895
+2019_04_09_cms1000,published,Kalman with speed,895,895,0,0,0,0,895
+2019_04_09_cms1000,corrected,nearest neighbour,895,881,18,12,3,29,892
+2019_04_09_cms1000,corrected,"nearest neighbour, managed",895,895,0,0,0,0,895
+2019_04_09_cms1000,corrected,"Kalman, position only",895,895,0,0,0,0,895
+2019_04_09_cms1000,corrected,Kalman with speed,895,895,0,0,0,0,895
+2019_04_09_css1000,published,nearest neighbour,894,893,14,0,1,14,893
+2019_04_09_css1000,published,"nearest neighbour, managed",894,894,0,0,0,0,894
+2019_04_09_css1000,published,"Kalman, position only",894,894,0,0,0,0,894
+2019_04_09_css1000,published,Kalman with speed,894,894,0,0,0,0,894
+2019_04_09_css1000,corrected,nearest neighbour,894,893,12,0,1,12,893
+2019_04_09_css1000,corrected,"nearest neighbour, managed",894,894,0,0,0,0,894
+2019_04_09_css1000,corrected,"Kalman, position only",894,894,0,0,0,0,894
+2019_04_09_css1000,corrected,Kalman with speed,894,894,0,0,0,0,894
+2019_04_09_pms1000,published,nearest neighbour,893,115,119,48,369,528,524
+2019_04_09_pms1000,published,"nearest neighbour, managed",893,127,39,2,421,384,472
+2019_04_09_pms1000,published,"Kalman, position only",893,127,42,2,421,387,472
+2019_04_09_pms1000,published,Kalman with speed,893,127,33,2,421,378,472
+2019_04_09_pms1000,corrected,nearest neighbour,893,114,124,48,369,534,524
+2019_04_09_pms1000,corrected,"nearest neighbour, managed",893,126,32,2,422,377,471
+2019_04_09_pms1000,corrected,"Kalman, position only",893,126,36,2,422,381,471
+2019_04_09_pms1000,corrected,Kalman with speed,893,130,33,2,418,378,475
+2019_04_09_pms2000,published,nearest neighbour,1790,199,464,81,500,1555,1290
+2019_04_09_pms2000,published,"nearest neighbour, managed",1790,229,222,8,1329,454,461
+2019_04_09_pms2000,published,"Kalman, position only",1790,232,218,10,1498,278,292
+2019_04_09_pms2000,published,Kalman with speed,1790,243,211,6,1490,268,300
+2019_04_09_pms2000,corrected,nearest neighbour,1790,196,449,84,500,1543,1290
+2019_04_09_pms2000,corrected,"nearest neighbour, managed",1790,222,212,6,1302,478,488
+2019_04_09_pms2000,corrected,"Kalman, position only",1790,227,210,10,1473,300,317
+2019_04_09_pms2000,corrected,Kalman with speed,1790,242,210,6,1459,299,331
+2019_04_09_pms3000,published,nearest neighbour,2014,247,403,55,1041,1129,973
+2019_04_09_pms3000,published,"nearest neighbour, managed",2014,273,153,2,743,1151,1271
+2019_04_09_pms3000,published,"Kalman, position only",2014,288,163,3,971,918,1043
+2019_04_09_pms3000,published,Kalman with speed,2014,286,139,2,868,999,1146
+2019_04_09_pms3000,corrected,nearest neighbour,2014,249,397,56,1038,1124,976
+2019_04_09_pms3000,corrected,"nearest neighbour, managed",2014,278,146,3,872,1010,1142
+2019_04_09_pms3000,corrected,"Kalman, position only",2014,292,162,5,968,916,1046
+2019_04_09_pms3000,corrected,Kalman with speed,2014,292,142,4,862,1002,1152
+2019_04_30_cm1s000,published,nearest neighbour,88,2,387,1,85,388,3
+2019_04_30_cm1s000,published,"nearest neighbour, managed",88,2,215,2,85,216,3
+2019_04_30_cm1s000,published,"Kalman, position only",88,20,210,3,43,235,45
+2019_04_30_cm1s000,published,Kalman with speed,88,8,174,5,47,207,41
+2019_04_30_cm1s000,corrected,nearest neighbour,88,10,473,11,32,519,56
+2019_04_30_cm1s000,corrected,"nearest neighbour, managed",88,17,265,7,31,305,57
+2019_04_30_cm1s000,corrected,"Kalman, position only",88,30,246,14,18,286,70
+2019_04_30_cm1s000,corrected,Kalman with speed,88,27,217,5,29,249,59
+2019_04_30_mlms000,published,nearest neighbour,1980,214,1378,60,1095,2049,885
+2019_04_30_mlms000,published,"nearest neighbour, managed",1980,245,842,30,1344,1233,636
+2019_04_30_mlms000,published,"Kalman, position only",1980,290,788,61,1372,1106,608
+2019_04_30_mlms000,published,Kalman with speed,1980,278,791,16,1451,1042,529
+2019_04_30_mlms000,corrected,nearest neighbour,1980,222,1483,65,999,2242,981
+2019_04_30_mlms000,corrected,"nearest neighbour, managed",1980,268,868,36,1377,1203,603
+2019_04_30_mlms000,corrected,"Kalman, position only",1980,292,828,30,1352,1164,628
+2019_04_30_mlms000,corrected,Kalman with speed,1980,292,791,23,1406,1073,574
+2019_04_30_mlms001,published,nearest neighbour,2360,60,1693,53,1333,2660,1027
+2019_04_30_mlms001,published,"nearest neighbour, managed",2360,82,898,36,1849,1327,511
+2019_04_30_mlms001,published,"Kalman, position only",2360,159,843,51,1775,1269,585
+2019_04_30_mlms001,published,Kalman with speed,2360,152,774,64,1819,1163,541
+2019_04_30_mlms001,corrected,nearest neighbour,2360,86,1963,58,1319,2918,1041
+2019_04_30_mlms001,corrected,"nearest neighbour, managed",2360,121,1132,49,1817,1554,543
+2019_04_30_mlms001,corrected,"Kalman, position only",2360,188,1050,47,1764,1458,596
+2019_04_30_mlms001,corrected,Kalman with speed,2360,170,919,84,1797,1312,563
+2019_04_30_pbms002,published,nearest neighbour,1755,79,70,51,769,977,986
+2019_04_30_pbms002,published,"nearest neighbour, managed",1755,94,39,2,1067,633,688
+2019_04_30_pbms002,published,"Kalman, position only",1755,101,38,3,1096,596,659
+2019_04_30_pbms002,published,Kalman with speed,1755,98,39,14,1076,620,679
+2019_04_30_pbms002,corrected,nearest neighbour,1755,73,73,51,736,1019,1019
+2019_04_30_pbms002,corrected,"nearest neighbour, managed",1755,86,44,3,983,730,772
+2019_04_30_pbms002,corrected,"Kalman, position only",1755,92,44,3,979,728,776
+2019_04_30_pbms002,corrected,Kalman with speed,1755,89,44,15,853,857,902
+2019_04_30_pbss000,published,nearest neighbour,1794,1785,9,4,3,15,1791
+2019_04_30_pbss000,published,"nearest neighbour, managed",1794,1792,0,0,2,0,1792
+2019_04_30_pbss000,published,"Kalman, position only",1794,1792,0,0,2,0,1792
+2019_04_30_pbss000,published,Kalman with speed,1794,1792,0,0,2,0,1792
+2019_04_30_pbss000,corrected,nearest neighbour,1794,1785,6,4,3,12,1791
+2019_04_30_pbss000,corrected,"nearest neighbour, managed",1794,1792,0,0,2,0,1792
+2019_04_30_pbss000,corrected,"Kalman, position only",1794,1792,0,0,2,0,1792
+2019_04_30_pbss000,corrected,Kalman with speed,1794,1792,0,0,2,0,1792
+2019_04_30_pcms001,published,nearest neighbour,1525,6,1923,36,883,2559,642
+2019_04_30_pcms001,published,"nearest neighbour, managed",1525,39,979,39,1307,1158,218
+2019_04_30_pcms001,published,"Kalman, position only",1525,80,880,88,1240,1085,285
+2019_04_30_pcms001,published,Kalman with speed,1525,122,835,53,1272,966,253
+2019_04_30_pcms001,corrected,nearest neighbour,1525,3,2483,38,939,3066,586
+2019_04_30_pcms001,corrected,"nearest neighbour, managed",1525,33,1383,48,1249,1626,276
+2019_04_30_pcms001,corrected,"Kalman, position only",1525,71,1283,115,1254,1483,271
+2019_04_30_pcms001,corrected,Kalman with speed,1525,112,962,77,1258,1117,267
+2019_05_09_bm1s007,published,nearest neighbour,4360,3507,350,103,366,837,3994
+2019_05_09_bm1s007,published,"nearest neighbour, managed",4360,3623,179,5,370,546,3990
+2019_05_09_bm1s007,published,"Kalman, position only",4360,3675,150,22,310,525,4050
+2019_05_09_bm1s007,published,Kalman with speed,4360,3657,164,35,316,551,4044
+2019_05_09_bm1s007,corrected,nearest neighbour,4360,3508,347,102,368,831,3992
+2019_05_09_bm1s007,corrected,"nearest neighbour, managed",4360,3617,179,6,397,525,3963
+2019_05_09_bm1s007,corrected,"Kalman, position only",4360,3669,145,25,319,517,4041
+2019_05_09_bm1s007,corrected,Kalman with speed,4360,3652,155,12,321,542,4039
+2019_05_09_cm1s003,published,nearest neighbour,2869,2693,292,28,33,435,2836
+2019_05_09_cm1s003,published,"nearest neighbour, managed",2869,2701,209,46,101,276,2768
+2019_05_09_cm1s003,published,"Kalman, position only",2869,2729,137,45,69,208,2800
+2019_05_09_cm1s003,published,Kalman with speed,2869,2727,149,31,122,169,2747
+2019_05_09_cm1s003,corrected,nearest neighbour,2869,2692,292,21,39,430,2830
+2019_05_09_cm1s003,corrected,"nearest neighbour, managed",2869,2698,216,51,102,285,2767
+2019_05_09_cm1s003,corrected,"Kalman, position only",2869,2731,140,47,71,207,2798
+2019_05_09_cm1s003,corrected,Kalman with speed,2869,2720,149,39,127,171,2742
+2019_05_09_mlms003,published,nearest neighbour,4515,2388,486,91,1290,1323,3225
+2019_05_09_mlms003,published,"nearest neighbour, managed",4515,2460,336,16,1409,982,3106
+2019_05_09_mlms003,published,"Kalman, position only",4515,2468,333,33,1420,960,3095
+2019_05_09_mlms003,published,Kalman with speed,4515,2467,319,21,1398,969,3117
+2019_05_09_mlms003,corrected,nearest neighbour,4515,2397,487,97,1276,1329,3239
+2019_05_09_mlms003,corrected,"nearest neighbour, managed",4515,2470,333,12,1422,956,3093
+2019_05_09_mlms003,corrected,"Kalman, position only",4515,2490,334,43,1364,995,3151
+2019_05_09_mlms003,corrected,Kalman with speed,4515,2481,316,9,1463,887,3052
+2019_05_09_pbms004,published,nearest neighbour,1321,286,900,84,540,1395,781
+2019_05_09_pbms004,published,"nearest neighbour, managed",1321,324,458,13,612,843,709
+2019_05_09_pbms004,published,"Kalman, position only",1321,341,448,9,586,842,735
+2019_05_09_pbms004,published,Kalman with speed,1321,347,448,14,561,861,760
+2019_05_09_pbms004,corrected,nearest neighbour,1321,281,886,86,544,1382,777
+2019_05_09_pbms004,corrected,"nearest neighbour, managed",1321,322,456,12,615,840,706
+2019_05_09_pbms004,corrected,"Kalman, position only",1321,345,448,8,648,776,673
+2019_05_09_pbms004,corrected,Kalman with speed,1321,335,443,6,590,839,731
+2019_05_09_pcms002,published,nearest neighbour,1268,110,2738,57,601,3295,667
+2019_05_09_pcms002,published,"nearest neighbour, managed",1268,145,1601,25,660,2064,608
+2019_05_09_pcms002,published,"Kalman, position only",1268,172,1358,66,628,1826,640
+2019_05_09_pcms002,published,Kalman with speed,1268,185,1328,33,627,1784,641
+2019_05_09_pcms002,corrected,nearest neighbour,1268,110,2739,61,618,3279,650
+2019_05_09_pcms002,corrected,"nearest neighbour, managed",1268,147,1663,30,698,2086,570
+2019_05_09_pcms002,corrected,"Kalman, position only",1268,186,1331,55,596,1817,672
+2019_05_09_pcms002,corrected,Kalman with speed,1268,176,1366,42,633,1825,635
+2019_05_29_bcms000,published,nearest neighbour,424,8,432,11,204,644,220
+2019_05_29_bcms000,published,"nearest neighbour, managed",424,13,293,2,261,443,163
+2019_05_29_bcms000,published,"Kalman, position only",424,17,271,3,275,403,149
+2019_05_29_bcms000,published,Kalman with speed,424,11,260,1,282,391,142
+2019_05_29_bcms000,corrected,nearest neighbour,424,7,457,9,256,618,168
+2019_05_29_bcms000,corrected,"nearest neighbour, managed",424,10,314,1,293,435,131
+2019_05_29_bcms000,corrected,"Kalman, position only",424,13,275,2,273,413,151
+2019_05_29_bcms000,corrected,Kalman with speed,424,8,283,0,274,425,150
+2019_05_29_cm1s014,published,nearest neighbour,105,0,284,2,55,334,50
+2019_05_29_cm1s014,published,"nearest neighbour, managed",105,4,173,0,101,173,4
+2019_05_29_cm1s014,published,"Kalman, position only",105,7,152,31,36,214,69
+2019_05_29_cm1s014,published,Kalman with speed,105,12,151,20,67,177,38
+2019_05_29_cm1s014,corrected,nearest neighbour,105,0,295,2,54,346,51
+2019_05_29_cm1s014,corrected,"nearest neighbour, managed",105,6,158,0,99,158,6
+2019_05_29_cm1s014,corrected,"Kalman, position only",105,6,146,25,60,185,45
+2019_05_29_cm1s014,corrected,Kalman with speed,105,10,151,20,57,189,48
+2019_05_29_mlms006,published,nearest neighbour,1471,192,623,76,647,1255,824
+2019_05_29_mlms006,published,"nearest neighbour, managed",1471,237,477,16,847,864,624
+2019_05_29_mlms006,published,"Kalman, position only",1471,264,464,32,851,820,620
+2019_05_29_mlms006,published,Kalman with speed,1471,265,468,54,838,836,633
+2019_05_29_mlms006,corrected,nearest neighbour,1471,196,631,73,746,1160,725
+2019_05_29_mlms006,corrected,"nearest neighbour, managed",1471,244,490,15,821,896,650
+2019_05_29_mlms006,corrected,"Kalman, position only",1471,267,473,36,940,737,531
+2019_05_29_mlms006,corrected,Kalman with speed,1471,262,478,42,836,851,635
+2019_05_29_pbms007,published,nearest neighbour,1662,188,62,51,750,786,912
+2019_05_29_pbms007,published,"nearest neighbour, managed",1662,210,37,10,1017,472,645
+2019_05_29_pbms007,published,"Kalman, position only",1662,207,34,9,1089,400,573
+2019_05_29_pbms007,published,Kalman with speed,1662,209,33,10,1018,468,644
+2019_05_29_pbms007,corrected,nearest neighbour,1662,186,60,48,851,685,811
+2019_05_29_pbms007,corrected,"nearest neighbour, managed",1662,213,38,7,1121,366,541
+2019_05_29_pbms007,corrected,"Kalman, position only",1662,208,32,7,1121,365,541
+2019_05_29_pbms007,corrected,Kalman with speed,1662,209,35,2,1014,474,648
+2019_05_29_pcms005,published,nearest neighbour,327,327,1541,0,0,1541,327
+2019_05_29_pcms005,published,"nearest neighbour, managed",327,327,1208,0,0,1208,327
+2019_05_29_pcms005,published,"Kalman, position only",327,327,1139,0,0,1139,327
+2019_05_29_pcms005,published,Kalman with speed,327,327,1118,0,0,1118,327
+2019_05_29_pcms005,corrected,nearest neighbour,327,326,1632,0,1,1632,326
+2019_05_29_pcms005,corrected,"nearest neighbour, managed",327,327,1288,0,0,1288,327
+2019_05_29_pcms005,corrected,"Kalman, position only",327,327,1234,0,0,1234,327
+2019_05_29_pcms005,corrected,Kalman with speed,327,327,1207,0,0,1207,327

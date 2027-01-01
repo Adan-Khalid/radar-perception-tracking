@@ -1,0 +1,25 @@
+days,recordings,angles,tracker,idf1,mota,switches
+tuning,12,published,nearest neighbour,0.361,0.311,407
+tuning,12,published,"nearest neighbour, managed",0.551,0.504,121
+tuning,12,published,"Kalman, position only",0.564,0.497,222
+tuning,12,published,Kalman with speed,0.57,0.512,163
+tuning,12,corrected,nearest neighbour,0.343,0.248,436
+tuning,12,corrected,"nearest neighbour, managed",0.535,0.457,154
+tuning,12,corrected,"Kalman, position only",0.542,0.456,227
+tuning,12,corrected,Kalman with speed,0.542,0.487,225
+validation,5,published,nearest neighbour,0.232,0.015,363
+validation,5,published,"nearest neighbour, managed",0.284,0.153,105
+validation,5,published,"Kalman, position only",0.278,0.164,175
+validation,5,published,Kalman with speed,0.279,0.168,134
+validation,5,corrected,nearest neighbour,0.233,0.016,367
+validation,5,corrected,"nearest neighbour, managed",0.291,0.148,111
+validation,5,corrected,"Kalman, position only",0.277,0.163,178
+validation,5,corrected,Kalman with speed,0.288,0.17,108
+test,5,published,nearest neighbour,0.325,0.048,140
+test,5,published,"nearest neighbour, managed",0.475,0.246,28
+test,5,published,"Kalman, position only",0.488,0.259,75
+test,5,published,Kalman with speed,0.48,0.263,85
+test,5,corrected,nearest neighbour,0.369,0.017,132
+test,5,corrected,"nearest neighbour, managed",0.493,0.22,23
+test,5,corrected,"Kalman, position only",0.514,0.235,70
+test,5,corrected,Kalman with speed,0.468,0.239,64
