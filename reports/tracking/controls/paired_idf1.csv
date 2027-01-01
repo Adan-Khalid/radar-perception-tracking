@@ -1,0 +1,19 @@
+days,angles,difference,idf1_gain,ci_low,ci_high,better_in,recordings
+tuning,published,Kalman with speed minus nearest neighbour,0.21,0.091,0.314,7,12
+tuning,published,"Kalman with speed minus nearest neighbour, managed",0.019,-0.02,0.047,7,12
+tuning,published,"Kalman with speed minus Kalman, position only",0.006,-0.015,0.021,6,12
+tuning,corrected,Kalman with speed minus nearest neighbour,0.199,0.081,0.305,8,12
+tuning,corrected,"Kalman with speed minus nearest neighbour, managed",0.007,-0.036,0.04,5,12
+tuning,corrected,"Kalman with speed minus Kalman, position only",0.0,-0.027,0.024,4,12
+validation,published,Kalman with speed minus nearest neighbour,0.047,0.013,0.088,4,5
+validation,published,"Kalman with speed minus nearest neighbour, managed",-0.005,-0.019,0.008,2,5
+validation,published,"Kalman with speed minus Kalman, position only",0.001,-0.008,0.016,3,5
+validation,corrected,Kalman with speed minus nearest neighbour,0.056,0.013,0.094,4,5
+validation,corrected,"Kalman with speed minus nearest neighbour, managed",-0.002,-0.02,0.013,2,5
+validation,corrected,"Kalman with speed minus Kalman, position only",0.011,-0.015,0.028,4,5
+test,published,Kalman with speed minus nearest neighbour,0.156,0.073,0.191,4,5
+test,published,"Kalman with speed minus nearest neighbour, managed",0.005,-0.021,0.025,3,5
+test,published,"Kalman with speed minus Kalman, position only",-0.008,-0.031,0.038,2,5
+test,corrected,Kalman with speed minus nearest neighbour,0.099,0.041,0.117,4,5
+test,corrected,"Kalman with speed minus nearest neighbour, managed",-0.025,-0.074,0.008,1,5
+test,corrected,"Kalman with speed minus Kalman, position only",-0.046,-0.067,-0.001,0,5

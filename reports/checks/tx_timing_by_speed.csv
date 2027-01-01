@@ -1,0 +1,91 @@
+days,angle,speed_m_per_s,median_difference_deg,objects
+tuning days,labels,-7.5,-7.75,42
+tuning days,labels,-6.5,-7.72,111
+tuning days,labels,-5.5,-6.83,162
+tuning days,labels,-4.5,-5.94,135
+tuning days,labels,-3.5,-4.84,196
+tuning days,labels,-2.5,-4.43,491
+tuning days,labels,-1.5,-2.86,1276
+tuning days,labels,-0.5,-2.89,1304
+tuning days,labels,0.5,-1.73,1523
+tuning days,labels,1.5,-1.45,2039
+tuning days,labels,2.5,-1.04,359
+tuning days,labels,3.5,-0.24,77
+tuning days,labels,4.5,0.98,67
+tuning days,labels,5.5,2.27,58
+tuning days,labels,6.5,1.49,79
+tuning days,labels,7.5,2.09,73
+tuning days,"published, no correction",-7.5,-8.45,42
+tuning days,"published, no correction",-6.5,-7.94,111
+tuning days,"published, no correction",-5.5,-7.55,162
+tuning days,"published, no correction",-4.5,-6.71,135
+tuning days,"published, no correction",-3.5,-6.23,196
+tuning days,"published, no correction",-2.5,-5.22,491
+tuning days,"published, no correction",-1.5,-3.28,1276
+tuning days,"published, no correction",-0.5,-2.78,1304
+tuning days,"published, no correction",0.5,-1.6,1523
+tuning days,"published, no correction",1.5,-1.47,2039
+tuning days,"published, no correction",2.5,-1.14,359
+tuning days,"published, no correction",3.5,-0.82,77
+tuning days,"published, no correction",4.5,-0.02,67
+tuning days,"published, no correction",5.5,0.68,58
+tuning days,"published, no correction",6.5,1.45,79
+tuning days,"published, no correction",7.5,1.87,73
+tuning days,with the correction,-7.5,-3.31,42
+tuning days,with the correction,-6.5,-3.34,111
+tuning days,with the correction,-5.5,-3.46,162
+tuning days,with the correction,-4.5,-3.38,135
+tuning days,with the correction,-3.5,-3.64,196
+tuning days,with the correction,-2.5,-3.31,491
+tuning days,with the correction,-1.5,-2.35,1276
+tuning days,with the correction,-0.5,-2.31,1304
+tuning days,with the correction,0.5,-2.08,1523
+tuning days,with the correction,1.5,-2.4,2039
+tuning days,with the correction,2.5,-2.89,359
+tuning days,with the correction,3.5,-3.39,77
+tuning days,with the correction,4.5,-3.37,67
+tuning days,with the correction,5.5,-3.04,58
+tuning days,with the correction,6.5,-3.08,79
+tuning days,with the correction,7.5,-3.2,73
+validation day,labels,-3.5,-7.41,30
+validation day,labels,-2.5,-6.84,34
+validation day,labels,-1.5,-3.83,619
+validation day,labels,-0.5,-2.85,508
+validation day,labels,0.5,-2.78,616
+validation day,labels,1.5,-2.34,856
+validation day,labels,2.5,-3.18,70
+validation day,labels,3.5,-4.56,34
+validation day,"published, no correction",-3.5,-4.25,30
+validation day,"published, no correction",-2.5,-4.22,34
+validation day,"published, no correction",-1.5,-4.19,619
+validation day,"published, no correction",-0.5,-3.4,508
+validation day,"published, no correction",0.5,-2.25,616
+validation day,"published, no correction",1.5,-1.75,856
+validation day,"published, no correction",2.5,-1.43,70
+validation day,"published, no correction",3.5,0.09,34
+validation day,with the correction,-3.5,-1.85,30
+validation day,with the correction,-2.5,-2.49,34
+validation day,with the correction,-1.5,-3.28,619
+validation day,with the correction,-0.5,-3.01,508
+validation day,with the correction,0.5,-2.69,616
+validation day,with the correction,1.5,-2.69,856
+validation day,with the correction,2.5,-3.02,70
+validation day,with the correction,3.5,-2.13,34
+test day,labels,-2.5,-4.25,75
+test day,labels,-1.5,-3.36,389
+test day,labels,-0.5,-3.52,286
+test day,labels,0.5,-3.16,347
+test day,labels,1.5,-1.74,446
+test day,labels,2.5,-0.73,51
+test day,"published, no correction",-2.5,-4.76,75
+test day,"published, no correction",-1.5,-3.68,389
+test day,"published, no correction",-0.5,-2.83,286
+test day,"published, no correction",0.5,-2.06,347
+test day,"published, no correction",1.5,-1.7,446
+test day,"published, no correction",2.5,-0.09,51
+test day,with the correction,-2.5,-2.95,75
+test day,with the correction,-1.5,-2.68,389
+test day,with the correction,-0.5,-2.35,286
+test day,with the correction,0.5,-2.54,347
+test day,with the correction,1.5,-2.69,446
+test day,with the correction,2.5,-1.9,51

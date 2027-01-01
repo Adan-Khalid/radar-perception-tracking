@@ -137,3 +137,16 @@ def test_reports_which_cluster_updated_each_track():
     reports = [tracker.step(k, np.vstack([decoy, z])) for k, z in enumerate(zs)]
     walker = [r for r in reports[-1] if abs(r["x_m"] - 2.0) < 1.5]
     assert walker and walker[0]["measurement_index"] == 1
+
+
+@pytest.mark.parametrize("state", [(2.0, 9.0, -1.5, 3.0), (-6.0, 14.0, 4.0, -7.0)])
+def test_radial_speed_derivatives_match_numerical_ones(state):
+    x = np.array(state)
+    z = np.array([x[0], x[1], radial_speed(x)])
+    H, _, nu = Tracker(TrackerConfig(max_speed_m_per_s=V_MAX), FPS)._measurement(x, z)
+    step = 1e-6
+    numeric = [
+        (radial_speed(x + step * e) - radial_speed(x - step * e)) / (2 * step) for e in np.eye(4)
+    ]
+    np.testing.assert_allclose(H[2], numeric, atol=1e-6)
+    np.testing.assert_allclose(nu, 0.0, atol=1e-9)

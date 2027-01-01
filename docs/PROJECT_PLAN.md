@@ -128,14 +128,15 @@ Below, `<tuning>`, `<validation>` and `<test>` stand for those lists.
 6. Track dataset and classifier on the validation day: `uv run python scripts/build_track_dataset.py`, then `uv run python scripts/train_classifier.py --tag validation_rehearsal --no-cnn`.
 7. Validation day: `uv run python scripts/evaluate_detection.py <validation> --tag validation_day_d19`, `uv run python scripts/run_tracking.py --sequences <validation> --tag validation_day_d19`, `uv run python scripts/summarise_final.py --tag validation_day_d19 --classification-tag validation_rehearsal`.
 8. Freeze the settings: `uv run python scripts/freeze_settings.py` (writes `reports/final/frozen_settings.txt`).
-9. Test day, once:
+9. Test day, first scoring:
    `uv run python scripts/evaluate_detection.py <test> --tag test_day`,
    `uv run python scripts/run_tracking.py --sequences <test> --tag test_day`,
    `uv run python scripts/build_track_dataset.py --sequences <test>`,
    `uv run python scripts/train_classifier.py --tag test_day_final --no-cnn --final`,
    `uv run python scripts/summarise_final.py --tag test_day --classification-tag test_day_final` and
    `uv run python scripts/plot_final.py --tag test_day`.
-10. Figures for the README: `uv run python scripts/plot_tracking.py --sequence 2019_05_29_mlms006`, `uv run python scripts/make_hero.py --sequence 2019_05_29_pbms007 --frame 357`, `uv run python scripts/make_demo.py`, `uv run python scripts/make_replay.py --sequence 2019_04_30_mlms000`.
+10. Transmitter timing and tracking controls (D22, E18; second scoring of the test day): `uv run python scripts/check_tx_timing.py`, then `uv run python scripts/score_controls.py` and `uv run python scripts/check_scoring.py` (E19). The result without one recording: `uv run python scripts/summarise_final.py --tag test_day --classification-tag test_day_final --exclude-sequences 2019_05_29_pcms005`. The frame offset (D8): `uv run python scripts/check_offset.py 2019_04_09_pms1000 2019_04_30_mlms000`.
+11. Figures for the README: `uv run python scripts/plot_tracking.py --sequence 2019_05_29_mlms006`, `uv run python scripts/make_hero.py --sequence 2019_05_29_pbms007 --frame 357`, `uv run python scripts/make_demo.py`, `uv run python scripts/make_replay.py --sequence 2019_04_30_mlms000`.
 
 The CNN runs in `docs/EXPERIMENTS.md` (E13 to E15) are the same `train_classifier.py` without `--no-cnn`, with the options listed there.
 

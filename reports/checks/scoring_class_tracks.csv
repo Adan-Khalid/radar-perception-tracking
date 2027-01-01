@@ -1,0 +1,4 @@
+class,scored_tracks,label_ids
+cyclist,11,9
+car,4,2
+pedestrian,3,3

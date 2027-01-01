@@ -65,6 +65,8 @@ Open question: cyclists are about 1.1 m from the nearest radar peak at every off
 
 ## D9 (2026-11-17): array order, angle sign, and no TX2 motion-phase correction on this recording
 
+**The part about the motion phase is wrong and is replaced by D22.** The labels it relies on lean the same way as the uncorrected angle. Kept as written, to show how the mistake was made.
+
 `scripts/check_angle.py` on 2,065 moving labelled objects (`reports/checks/angle_summary.csv`, `angle_vs_speed.csv`, `speed_wrap.csv`; figure `reports/figures/angle_error_vs_speed.png`):
 - virtual order TX1 first and positive angle = positive x: best of all combinations, and the order matches the dataset's own array diagram (`docs/mimo.png` in the dataset repository);
 - no correction: median angle error 1.08 degrees, bias +0.17 degrees, 92.2 % within 5 degrees; 1.27 degrees for objects at 3 m/s and above;
@@ -106,7 +108,7 @@ Open question: on the left of the scene in 2019_04_30_mlms000, cyclists labelled
 
 On all 12 tuning-day sequences the clustering F1 alone favours eps 1.5 m (E10), but the measure that matters is the tracker's: with eps 1.0 m the Kalman tracker with speed has the best MOTA (0.512) and IDF1 (0.570) and the fewest ID switches (163), against 0.497 / 0.539 / 215 at 0.75 m and 0.509 / 0.557 / 173 at 1.5 m (E11). `clustering.eps_m` is now 1.0; D13's 0.75 m came from two sequences only. The speed-aware distance still only ties (E10) and stays off.
 
-The other step-6 to step-8 choices hold on all 12 sequences: OS-CFAR (D10) beats CA where masking happens (cyclists at 10 to 15 m: 94.9 % against 85.5 %, E9), and every tuning-day sequence is from a parked radar (own speed 95th percentile at most 0.141 m/s, `reports/checks/ego_speed_by_sequence.csv`), so D12 extends to all of them.
+The other step-6 to step-8 choices hold on all 12 sequences: OS-CFAR (D10) finds more objects than CA (the cyclists at 10 to 15 m, 94.9 % against 85.5 %, were first read as masking; E19 shows that this gap comes from the scoring gate), and every tuning-day sequence is from a parked radar (own speed 95th percentile at most 0.141 m/s, `reports/checks/ego_speed_by_sequence.csv`), so D12 extends to all of them.
 
 ## D17 (2026-11-18): how tracks become classification examples
 
@@ -130,4 +132,17 @@ Found during the validation-day rehearsal, before the test day was scored: motor
 
 ## D21 (2026-11-18): how the test-day result is reported
 
-The headline is the pre-declared run on all five test sequences (E17), wide intervals included. The analysis without 2019_05_29_pcms005 is reported next to it, marked as post hoc, with the reason (its labelled objects sit at 73 to 86 degrees azimuth, beside the radar, and the radar's moving returns there are unlabelled objects at about -25 degrees). After the test-day run, `scripts/summarise_final.py` gained only a `--exclude-sequences` option for that post-hoc table; rerunning the headline summary with the edited script gives a byte-identical file. No pipeline setting was changed after the test day was scored.
+The headline is the pre-declared run on all five test sequences (E17), wide intervals included. The analysis without 2019_05_29_pcms005 is reported next to it, marked as post hoc, with the reason (its labelled objects sit at 73 to 86 degrees azimuth; as E19 found later, this labelled direction is wrong and the radar's moving returns at about -25 degrees are these very objects). After the test-day run, `scripts/summarise_final.py` gained only a `--exclude-sequences` option for that post-hoc table; rerunning the headline summary with the edited script gives a byte-identical file. No pipeline setting was changed after the test day was scored.
+
+## D22 (2027-01-01): the TX2 motion phase is in the recordings; D9 was wrong
+
+D9 judged the correction by the labelled azimuth and concluded that the samples had already been corrected. `scripts/check_tx_timing.py` tests this without labels, on every cached point (`reports/checks/tx_timing.csv`, figure `reports/figures/tx_timing.png`):
+
+- the phase jump between the two transmitters follows the phase expected from the measured Doppler with slope 1.01 (0.93 to 1.05) on the tuning days, 1.09 (1.02 to 1.34) on the validation day and 0.99 (0.89 to 1.10) on the test day (0 would mean removed, 1 means present);
+- against the angle from one transmitter, which cannot contain the motion phase, the uncorrected azimuth drifts by 0.78 (0.69 to 0.84) degrees per m/s on the tuning days, the corrected azimuth by 0.07 (-0.01 to 0.12), and the labels by 0.71 (0.47 to 0.81). The labels carry the same lean as the uncorrected radar angle, so agreement with them says nothing about the correction. How they got it is not documented; the dataset's paper (RAMP-CNN, arXiv 2011.08981) says that camera detections and depth estimates were calibrated by hand.
+
+The same paper says that the motion-induced phase should be compensated on the virtual antennas of the second transmitter before the angle FFT. Reading that part of it earlier would have prevented D9.
+
+Decision: the correction belongs in the chain. The reason is the radar's timing and the tuning-day measurement, not a score. The shipped `configs/pipeline.yaml` keeps `tdm_correction: false`, because it is the setting that produced the published results; only its comment changed, so its fingerprint in `reports/final/frozen_settings.txt` no longer matches. Turning it on means choosing the settings again on the tuning days and a full new run.
+
+Two controls were fixed before the test day was read again, and then scored on all days (E18): the correction on or off, and a nearest-neighbour baseline with the tracker's own confirmation and deletion rules. For the test day this is a second scoring.

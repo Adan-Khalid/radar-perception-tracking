@@ -49,7 +49,7 @@ One entry per run that produces a reported number: config, seed, split, data, me
 - Same detectors and gates as E1 and E2; all 12 tuning-day sequences, 10,774 frames, 16,895 labelled pedestrian, cyclist and car boxes (9,113 moving, 7,782 still). Files: `reports/detection/tuning_12seq/`.
 - CA-CFAR: found 98.2 % of moving and 97.6 % of still objects; 33.0 points per frame; 5.84 moving points per frame not near a label; 26.6 ms per frame.
 - OS-CFAR: found 99.3 % of moving and 98.5 % of still objects; 41.6 points per frame; 7.06 unexplained moving points; 193.6 ms per frame.
-- The clearest difference: cyclists at 10 to 15 m, found 85.5 % of the time by CA and 94.9 % by OS (999 labelled), the masking case OS is meant for (`reports/figures/detection_recall_vs_range.png`).
+- The clearest difference: cyclists at 10 to 15 m, found 85.5 % of the time by CA and 94.9 % by OS (999 labelled), read at the time as the masking case OS is meant for (`reports/figures/detection_recall_vs_range.png`). E19 shows that it is not.
 
 ## E10 (2026-11-18): clustering grid on all twelve tuning-day sequences
 
@@ -115,6 +115,37 @@ One entry per run that produces a reported number: config, seed, split, data, me
 | Class per track, macro-F1 (18 tracks) | speed only 0.749 [0.448, 0.938] | random forest 0.821 [0.511, 1.000] |
 
 - Class recall per track (random forest): pedestrian 3 of 3, cyclist 9 of 11, car 3 of 4.
-- The wide intervals come from one sequence, 2019_05_29_pcms005: its two labelled objects (a car and a cyclist) sit at 73 to 86 degrees azimuth, almost beside the radar, while the radar's moving returns there are around -25 degrees on unlabelled objects. Detection recall there is 2 of 226 moving objects and tracking MOTA -3.42.
+- The wide intervals come from one sequence, 2019_05_29_pcms005: its two labelled objects (a car and a cyclist) sit at 73 to 86 degrees azimuth, almost beside the radar, while the radar's moving returns there are around -25 degrees (taken here for unlabelled objects; E19 shows that they are the labelled ones and that the labelled direction is wrong). Detection recall there is 2 of 226 moving objects and tracking MOTA -3.42.
 - Post-hoc analysis, not the headline (`reports/final/test_day_without_2019_05_29_pcms005_summary.csv`): without that sequence, OS-CFAR finds 0.977 [0.940, 1.000] of moving objects, and the Kalman tracker with speed reaches MOTA 0.592 [0.140, 0.810] and IDF1 0.570 [0.483, 0.633] against 0.473 [-0.393, 0.750] and 0.397 [0.293, 0.452] for nearest neighbour. Classification is unchanged (that sequence gives no labelled tracks).
 - Speed beyond the wrap: the test day has no genuinely fast labelled objects. The 45 matches labelled faster than 8.11 m/s are label jumps (for example a pedestrian labelled at -34.9 to +32.4 m/s and cyclists at -15.9 to +11.1 m/s, tracked at about 1 m/s), so the median error of 14.9 m/s there measures the labels, not the tracker. The evidence for speed unwrapping is the tuning days (E11) and the synthetic test.
+
+## E18 (2027-01-01): two controls for the tracking result
+
+- Why: the baseline of E5 to E17 links each cluster to the previous frame only, so a single missed frame gives a new ID and nothing is confirmed, while the Kalman tracker does both. And the published angles lack the TX2 correction (D22).
+- What: `scripts/score_controls.py`, same points, clusters, tracker settings and scoring as E11, E16 and E17, all labelled objects. Added: a nearest-neighbour tracker with the Kalman tracker's own confirmation (5 hits in 8 frames) and deletion (8 missed frames), and every tracker with the TX2 correction on (the correction alone, without the wrap test that `tdm_correction: true` also turns on). Fixed before the run; nothing was tuned. The test day had been scored once before.
+- IDF1 (`reports/tracking/controls/summary.csv`):
+
+| Days | Angles | Linked frame to frame | Same, managed | Kalman, position only | Kalman with speed |
+| --- | --- | --- | --- | --- | --- |
+| Tuning | published | 0.361 | 0.551 | 0.564 | 0.570 |
+| Tuning | corrected | 0.343 | 0.535 | 0.542 | 0.542 |
+| Validation | published | 0.232 | 0.284 | 0.278 | 0.279 |
+| Validation | corrected | 0.233 | 0.291 | 0.277 | 0.288 |
+| Test | published | 0.325 | 0.475 | 0.488 | 0.480 |
+| Test | corrected | 0.369 | 0.493 | 0.514 | 0.468 |
+
+- Kalman with speed minus frame-to-frame linking, test day: +0.156 (+0.073 to +0.191) published, +0.099 (+0.041 to +0.117) corrected, better in 4 of 5 and 4 of 5 recordings (`paired_idf1.csv`; 95 % intervals over recordings).
+- Kalman with speed minus the managed baseline: tuning +0.019 (-0.020 to +0.047), validation -0.005 (-0.019 to +0.008), test +0.005 (-0.021 to +0.025) (published angles). No gain is shown. The managed baseline also switches identities less often: 28 against 85 on the test day, 105 against 134 on the validation day, 121 against 163 on the tuning days.
+- Kalman with speed minus position only, test day: -0.008 (-0.031 to +0.038) published, -0.046 (-0.067 to -0.001) corrected. Radial speed in the filter did not improve identities; with the correction it made them worse. Cause open, to be studied on the tuning days.
+- Reading: the published gain in IDF1 is real against frame-to-frame linking and holds with either angle setting, but it comes from track management.
+
+## E19 (2027-01-01): how much do the labels and the scoring rules decide?
+
+- What: `scripts/check_scoring.py` on the cached points of all recordings; nothing tuned (`reports/checks/scoring_*.csv`).
+- 2019_05_29_pcms005: for 92.5 % of its 226 moving labelled positions a moving point has the labelled distance (1 m) and speed (1 m/s), against 1.0 % when the labels are moved by 300 to 500 frames. The points lie at -44 to -2 degrees, the labels at 76 to 86. The camera shows the objects in front. The labelled direction is wrong, and the radar sees what is labelled.
+- Chance level of the detection rule: with points from 5 or 10 s earlier or later in the same recording, 0.452 of the moving objects of the test day still count as found with OS-CFAR and 0.384 with CA-CFAR. With a moving point required, recall is 0.874 for OS and 0.844 for CA on the test day, 0.969 and 0.945 on the tuning days, 0.932 and 0.859 on the validation day: OS-CFAR leads on every day.
+- Cyclists at 10 to 15 m, tuning days: OS-CFAR finds 94 labelled positions that CA-CFAR misses. In 84 of them every OS point in the gate stands still, and in 85 CA-CFAR has a moving point within 2 m and 15 degrees. The gap in E9 is made by the gate, not by masking.
+- Labelled speeds beyond the limit: on the tuning days 154 of 247 have a radar point at the matching wrapped speed, on the test day 13 of 70. The other labelled speeds are mostly jumps in the labels, so medians over all of them say little about the tracker.
+- Label IDs: 48 on the test day, with at most three objects labelled at the same time.
+- The 18 test-day tracks behind the class scores follow 14 label IDs: 3 pedestrians, 9 cyclists and 2 cars.
+- Own speed on all 22 recordings (`scripts/check_egomotion.py`, before only the tuning days): median at most 0.02 m/s and 95th percentile at most 0.141 m/s in every recording, so all are parked. In some single frames the fit follows a large passing vehicle instead of the still world and gives up to about 9 m/s (`reports/figures/ego_speed.png`), so one frame alone must not be trusted.
