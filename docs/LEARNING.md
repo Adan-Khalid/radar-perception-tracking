@@ -13,6 +13,7 @@ Code: `src/radar_perception/radar_config.py`; tests: `tests/test_radar_config.py
 - highest beat tone fs with complex samples (fs / 2 if real), so maximum range R_max = fs * c / 2S = 28.6 m (14.3 m if real)
 - the same transmitter fires every Tc = 2 x 60 us = 120 us; a target moving at v changes the echo phase by 4 pi v Tc / lambda per loop; this step must stay within +-pi, so v_max = lambda / 4Tc = 8.1 m/s; speed resolution lambda / (2 * 255 * Tc) = 0.064 m/s
 - 2 x 4 antennas act as 8 virtual antennas at half-wavelength spacing; angle resolution about 2 / 8 rad = 14.3 degrees at boresight
+- the wavelength is taken at the 77 GHz start frequency; at the centre of the sampled sweep the speed limit is about 0.4 % lower (8.08 m/s)
 - one frame of chirps lasts 255 x 120 us = 30.6 ms inside the 33.3 ms frame period
 
 **Design choice.** The limits are computed from the YAML settings, not typed in, and tested against hand calculations and the values quoted in the dataset paper (0.23 m, 0.065 m/s, about 15 degrees). If a setting turns out wrong on the data (for example real instead of complex samples), one line changes and every limit follows.
@@ -68,21 +69,24 @@ Code: `src/radar_perception/mimo.py`; tests: `tests/test_mimo.py`; checks on rea
 
 **What the real data showed (2,065 moving labelled objects in two development sequences).**
 - Antenna order TX1 first and positive angle = positive x match the labels; the swapped order is clearly worse.
-- With no correction, the median angle error against the labelled azimuth is 1.08 degrees (92 % within 5 degrees), and it stays near zero at every speed.
-- The textbook correction adds 0.7 to 0.9 degrees of error per m/s of speed, which is what correcting data that no longer contain the motion phase looks like on synthetic frames (`reports/figures/angle_error_vs_speed.png`). So these recordings behave as if the TX2 motion phase was already removed before publication. The authors do not say so; this is a measurement, not an explanation.
-- Consequence: with the motion phase gone, the angle spectrum cannot reveal a wrapped speed, so speed unwrapping moves to the tracker (position change over frames).
+- Against the labelled azimuth, the angles looked better without the correction (median difference 1.08 degrees) than with it. Version 1.0.0 concluded that the motion phase had been removed before publication. **That was wrong**, because it assumed that the labels are right about the angle.
+- A check without labels (`scripts/check_tx_timing.py`, `src/radar_perception/tx_timing.py`): subtract the ordinary antenna-to-antenna phase step from the step between the two transmitter halves. What is left must grow with 2 pi f_D T_chirp if the motion phase is in the samples. Measured slope: 1.01 (0.93 to 1.05) on the tuning days, 0.99 (0.89 to 1.10) on the test day. The phase is there.
+- A second check: receivers of one transmitter hear the same chirp, so an angle from them alone cannot contain the motion phase. Against it the uncorrected azimuth drifts by 0.78 (0.69 to 0.84) degrees per m/s, the corrected one by 0.07 (-0.01 to 0.12), and the labels by 0.71 (0.47 to 0.81). The labels lean like the uncorrected radar.
+- Lesson: before using a reference to judge a method, check that the reference is independent of the thing being judged.
 
-**Design choice.** The textbook correction and the wrap test stay in the code, tested on synthetic frames, and a config switch (`angle.tdm_correction`) turns them off for this recording. The decision rests on a measured comparison, not on the documentation alone.
+**Size of the effect.** 4 pi T_chirp / lambda = 0.19 rad per m/s of extra phase on one half of the array. The best straight phase line through such a step on 8 antennas tilts by about 0.67 degrees per m/s near boresight, close to what is measured.
+
+**Design choice.** The textbook correction and the wrap test are in the code and tested on synthetic frames. The shipped settings keep `angle.tdm_correction: false` only because the published results were made that way (D22). Speed unwrapping is done by the tracker (position change over frames).
 
 **Alternatives rejected.**
-- Trusting the README's "time-division multiplexing" and always correcting: it would add up to about 4 degrees of angle error for cars.
-- Assuming the publishers corrected with the measured (wrapped) speed, which would leave a pi on wrapped targets: tested, and it flags 58 of 237 objects at 3 to 6 m/s as wrapped, where none should be.
+- Judging the correction by the labelled azimuth, as version 1.0.0 did: the labels share the error.
+- The one-transmitter angle for the point cloud: free of the motion phase, but it uses 4 antennas instead of 8, so its resolution is half as good.
 - A window across the 8 antennas: lower sidelobes, but the main lobe widens from about 14 to about 20 degrees, and with only 8 elements resolution is the scarcer resource.
 
 **Questions and short answers.**
 1. *Why does a TDM-MIMO radar need a Doppler correction before the angle FFT?* The transmitters fire at different times, so a moving target's phase has advanced between them; that extra phase on one block of virtual antennas bends the angle spectrum unless it is removed using the target's Doppler.
 2. *How can the angle FFT reveal that a speed has wrapped?* With Tc = 2 T_chirp, a wrap by one full Doppler period changes the needed correction by exactly pi on the second transmitter's antennas; correcting with and without the extra pi and keeping the stronger peak picks the right case.
-3. *Your angle resolution is 14 degrees, yet the median error is about 1 degree. How?* Resolution is about separating two targets; accuracy for one strong target depends on signal-to-noise ratio, so the peak of a single clean tone can be located to a small fraction of the beamwidth.
+3. *Your angle resolution is 14 degrees, yet the angle differs from the labels by about 1 degree (median). How?* That difference is not an error measure here, because the labels lean like the radar. But an angle far finer than the resolution is possible: resolution is about separating two targets; accuracy for one strong target depends on signal-to-noise ratio, so the peak of a single clean tone can be located to a small fraction of the beamwidth.
 
 ## 4. CFAR detection and the point cloud
 
@@ -164,7 +168,7 @@ Code: `src/radar_perception/tracker.py`; tests: `tests/test_tracker.py` (incl. t
 - Speed wrap: the speed innovation is taken on the circle, wrap(z - h) into [-8.11, 8.11), so a track moving at 10 m/s agrees with a measured -6.2 m/s, and its positions decide which is true.
 - Track management: tentative until 5 hits in the first 8 frames, then confirmed; deleted after 8 missed frames.
 
-**Checked against a reference.** One predict-and-update step of my filter gives the same state and covariance as Stone Soup's KalmanPredictor and KalmanUpdater (UK Dstl's open tracking framework) to 1e-10.
+**Checked against a reference.** One predict-and-update step of my filter on positions gives the same state and covariance as Stone Soup's KalmanPredictor and KalmanUpdater (UK Dstl's open tracking framework) to 1e-10. The radial-speed row is checked separately, against numerical derivatives.
 
 **What the data said** (E5 to E8): identities hold far better than with frame-to-frame nearest neighbour (ID switches 133 to 27, IDF1 0.387 to 0.609), MOTA rose from 0.329 to 0.580 once coasting tracks were no longer reported and confirmation was stricter, and speeds beyond the limit came out within 1.5 m/s (median) instead of 14.7 m/s.
 
@@ -178,7 +182,7 @@ Code: `src/radar_perception/tracker.py`; tests: `tests/test_tracker.py` (incl. t
 2. *How does adding radial speed help a tracker?* It measures one velocity component directly each frame instead of waiting for positions to change, which settles the velocity sooner and helps tell close objects apart by speed.
 3. *Your radar's speed wraps at 8.1 m/s. How does your tracker handle a car at 10 m/s?* The speed innovation is computed on the circle, so the wrapped measurement still fits the true speed; a new detection near the limit starts tracks at both its measured speed and its alias, and the one whose positions fit survives.
 
-**On all twelve tuning-day sequences** (E9 to E11): OS-CFAR finds 99.3 % of moving objects against 98.2 % for CA, and the gap is largest exactly where masking was expected (cyclists at 10 to 15 m: 94.9 % against 85.5 %). Clustering was then chosen by the tracker's result rather than by clustering scores (eps 1.0 m, D16), and the Kalman tracker with speed reaches MOTA 0.512 and IDF1 0.570 against 0.311 and 0.361 for the nearest-neighbour baseline on the same clusters, with 163 ID switches against 407 (`reports/tracking/tuning_12seq_eps1.0/summary.csv`).
+**On all twelve tuning-day sequences** (E9 to E11): OS-CFAR finds 99.3 % of moving objects against 98.2 % for CA, and it also leads when a moving point is required (0.969 against 0.945). The largest gap, cyclists at 10 to 15 m (94.9 % against 85.5 %), looked like masking but is made by the scoring gate: CA-CFAR had the moving cyclist just outside it (E19). Lesson: look at the single frames behind a difference before explaining it. Clustering was then chosen by the tracker's result rather than by clustering scores (eps 1.0 m, D16), and the Kalman tracker with speed reaches MOTA 0.512 and IDF1 0.570 against 0.311 and 0.361 for the nearest-neighbour baseline on the same clusters, with 163 ID switches against 407 (`reports/tracking/tuning_12seq_eps1.0/summary.csv`). That baseline has no track management; with the same confirmation and deletion rules, nearest neighbour reaches IDF1 0.551 with 121 switches (E18).
 
 ## 8. Telling pedestrians, cyclists and cars apart
 
@@ -224,14 +228,14 @@ Code: `scripts/evaluate_detection.py`, `scripts/run_tracking.py`, `scripts/summa
 - 95 % intervals by the bootstrap: resample the 5 recordings (or the 18 tracks) with replacement 2,000 times, recompute the metric from the pooled raw counts each time, and take the 2.5th and 97.5th percentiles. Recordings, not frames, are resampled, because frames in one recording are strongly correlated.
 - Frozen settings: before the test day was touched, `freeze_settings.py` wrote the SHA-256 of every config, every module and the scoring scripts to `reports/final/frozen_settings.txt`; the fingerprints were checked unchanged just before the run.
 
-**What the data said** (E16, E17): the validation day was much harder than the tuning days (busier scenes, parked labelled cars, labels skipping frames), and one test recording was labelled for objects beside the radar. The bootstrap intervals show this directly: with 5 recordings, one bad recording stretches the test-day MOTA interval to [-1.739, 0.736]. The headline keeps that recording; the result without it is reported separately and marked as decided after seeing the result.
+**What the data said** (E16, E17): the validation day was much harder than the tuning days (busier scenes, parked labelled cars, labels skipping frames), and one test recording has a wrong labelled direction (E19). The bootstrap intervals show this directly: with 5 recordings, one bad recording stretches the test-day MOTA interval to [-1.739, 0.736]. The headline keeps that recording; the result without it is reported separately and marked as decided after seeing the result.
 
 **Alternatives rejected.**
 - Random split of frames or windows: neighbouring frames are near copies, so the score would measure memory.
-- Reporting only the best of several test runs: the test day was run once; anything tuned after seeing it would not be a test.
+- Reporting only the best of several test runs: the published results are the first and only run of the chain on the test day. The controls of E18 are a second scoring and are marked as one; anything tuned after seeing the day would not be a test.
 - Normal-approximation intervals (mean plus or minus 1.96 standard errors): with 5 recordings and a ratio metric they can be badly wrong; the bootstrap needs no such assumption.
 
 **Questions and short answers.**
 1. *MOTA is 0.26 but IDF1 is 0.48 on your test day. What does that tell you?* MOTA is pulled down by false tracks and misses in each frame (one recording alone has MOTA -3.42); IDF1 asks whether matched tracks keep their identity, and they mostly do. Report both, since they measure different things.
 2. *Why do you resample recordings rather than frames for the confidence interval?* Frames inside one recording share the scene, people and errors, so they are not independent; resampling frames would make the interval far too narrow.
-3. *How do you prove you did not tune on the test set?* The split is fixed by day before any tuning, every setting and script is fingerprinted before the test day is scored, the run happens once, and anything decided afterwards (like leaving out the mislabelled recording) is reported separately as post hoc.
+3. *How do you prove you did not tune on the test set?* The split is fixed by day before any tuning, every setting and script is fingerprinted before the test day is scored, and anything done afterwards (leaving out the mislabelled recording, the two controls of E18) is reported separately as such.

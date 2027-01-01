@@ -33,7 +33,7 @@ Citations requested by the authors:
 | Camera | 1440 x 1080 jpg, synchronised | README |
 | Capture board | not stated | |
 | Antenna order and timing | dataset diagrams: TX1 then TX2 in each chirp loop; virtual antennas 0 to 3 from TX1, 4 to 7 from TX2, half-wavelength spacing. Checked: this order and positive angle = positive x fit the labels best (median angle error 1.08 degrees on 2,065 moving objects) | `docs/frame_structure.png`, `docs/mimo.png` in the dataset repository; `reports/checks/angle_summary.csv` |
-| TX2 motion phase | measured: the samples behave as if the phase a moving target gains between TX1 and TX2 was already removed; applying the textbook correction makes angles worse by 0.7 to 0.9 degrees per m/s. Not stated by the authors | `reports/checks/angle_vs_speed.csv`, `DECISIONS.md` D9 |
+| TX2 motion phase | measured: present in the samples (slope 1.01 (0.93 to 1.05) of the phase that motion predicts, tuning days), so moving targets need the textbook TDM correction. Version 1.0.0 said the opposite, because it trusted the labelled azimuth. The authors' RAMP-CNN paper says this phase should be compensated before the angle FFT | `reports/checks/tx_timing.csv`, `DECISIONS.md` D22 |
 | Real or complex samples, dtype | checked: complex (I/Q) samples, whole-number ADC counts stored as complex128; largest magnitude 193 and 229 in the two checked sequences | `reports/data/sequence_summary.csv` |
 | File format | checked: MAT 5.0 file per frame, one variable `adcData` of shape (128, 255, 4, 2) | `reports/data/sequence_summary.csv` |
 
@@ -89,7 +89,10 @@ Files per sequence include the folder entries and the three subfolders (images, 
 
 ### Found while scoring
 
-- 2019_05_29_pcms005: both labelled objects (a car and a cyclist) sit at 73 to 86 degrees azimuth, almost beside the radar, while the moving objects the radar sees there are unlabelled; the camera and the radar look at different parts of the scene (E17).
+- The labelled azimuth is not an independent angle reference: it leans the same way as the radar angle without the two-transmitter correction, by 0.71 (0.47 to 0.81) degrees per m/s of radial speed on the tuning days and 0.69 (0.53 to 0.92) on the test day (`reports/checks/tx_timing.csv`).
+- One road user often has several label IDs: there are 48 IDs on the test day but at most three objects labelled at the same time, and 28 IDs in 2019_05_29_mlms006 alone (`reports/checks/scoring_label_ids.csv`). A tracker that follows a person without a break is then scored as if it had missed the ID changes, which lowers IDF1 for every tracker.
+
+- 2019_05_29_pcms005: the labelled direction is wrong. The labels put a car (a truck in the images) and a cyclist at 73 to 86 degrees azimuth, but the camera shows both in front, and a moving radar point has the labelled distance and speed in 92.5 % of the labelled positions (1.0 % by chance), at azimuths from -44 to -2 degrees (`reports/checks/scoring_label_match.csv`, E19). Version 1.0.0 took these radar points for other, unlabelled objects.
 - Labelled positions jump in places, which makes labelled speeds impossible (for example a pedestrian at -34.9 to +32.4 m/s on 2019-05-29); labelled speeds above the radar's limit are therefore not reliable ground truth for speed (E17).
 - 2019_05_29_pbms007: the labels hand one cyclist over from ID 1 to ID 7 around frame 333, and frame 335 holds both IDs (about 1 m apart, one box turned 90 degrees) while the camera shows one rider. Scoring counts this as one switch in the ground truth; found while choosing the README picture, which uses frame 357 instead.
 - Two tuning sequences (2019_04_09_cms1000, 2019_04_09_css1000) and two validation sequences (2019_05_09_bm1s007, 2019_05_09_cm1s003) are dominated by labelled cars that never move (E12, E16).
@@ -100,9 +103,9 @@ Files per sequence include the folder entries and the three subfolders (images, 
 | --- | --- | --- |
 | Tuning and training | 2019-04-09, 2019-04-30 | 12 |
 | Validation | 2019-05-09 | 5 |
-| Test, used once at the end | 2019-05-29 | 5 |
+| Test, used at the end (a second time for the controls of E18) | 2019-05-29 | 5 |
 
-Splitting by day keeps the same scene, people and vehicles out of both sides. If the class count step shows a day without one of the three main classes, the split is changed before any result is seen, and the change goes into `DECISIONS.md`.
+Splitting by day keeps neighbouring frames and whole recordings on one side. It does not guarantee new places or people: a large parking lot that looks the same appears on 2019-04-09, 2019-04-30 and 2019-05-29, and the dataset does not say who was recorded. If the class count step shows a day without one of the three main classes, the split is changed before any result is seen, and the change goes into `DECISIONS.md`.
 
 ## Storage plan
 
