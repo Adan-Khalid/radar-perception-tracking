@@ -1,7 +1,7 @@
 """Estimate the radar's own velocity in every frame, and tell moving from parked recordings.
 
 Uses the OS-CFAR point clouds (data/cache/points_<sequence>_os.npz from run_detection.py) of
-the tuning-day sequences (configs/split.yaml).
+all recordings (configs/split.yaml); no motion compensation is chosen from it, so no day is spared.
 Outputs:
 - reports/checks/ego_speed_by_sequence.csv: frames fitted, median and 95th-percentile own
   speed, median share of points consistent with a still world, and a verdict per sequence
@@ -47,7 +47,7 @@ def main(argv=None) -> int:
     ap.add_argument("--example-frame", type=int, default=89)
     args = ap.parse_args(argv)
     with open(REPO / "configs" / "split.yaml", encoding="utf-8") as f:
-        days = yaml.safe_load(f)["tune"]  # decisions are made on tuning days only
+        days = [d for part in yaml.safe_load(f).values() for d in part]  # every recording
     files = sorted(f for f in CACHE.glob("points_*_os.npz")
                    if f.stem.removeprefix("points_")[:10] in days)  # fmt: skip
     if not files:

@@ -1,0 +1,7 @@
+days,method,positions,found,found_with_a_moving_point,chance
+tuning,ca,9113,0.982,0.945,0.348
+tuning,os,9113,0.993,0.969,0.42
+validation,ca,3709,0.963,0.859,0.229
+validation,os,3709,0.989,0.932,0.3
+test,ca,2484,0.878,0.844,0.384
+test,os,2484,0.889,0.874,0.452
