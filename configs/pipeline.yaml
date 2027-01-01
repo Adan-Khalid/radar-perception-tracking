@@ -21,7 +21,7 @@ angle:
   virtual_order: tx0_first   # TX1's 4 antennas first, as in the dataset's array diagram; best on data
   delayed_tx: 1              # TX2 fires one chirp after TX1 (dataset's frame diagram)
   sign: 1                    # +1: positive angle = positive x of the labels (checked)
-  tdm_correction: false      # this recording behaves as if the TX2 motion phase is already removed (D9)
+  tdm_correction: false      # setting of the published results; the motion phase IS in the data (D22)
   min_speed_m_per_s: 0.3     # Doppler bins slower than this count as still
 
 cfar:
